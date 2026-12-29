@@ -1,4 +1,0 @@
-[submodule "visionbook"]
-	path = visionbook
-	url = https://github.com/Foundations-of-Computer-Vision/visionbook.git
-	shallow = true
