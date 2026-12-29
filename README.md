@@ -1,6 +1,18 @@
 # eBooks
 
-**25 downloadable books** on programming, data science, mathematics and AI. The [books folder](books) holds all 26 PDFs, six ZIP archives and two EPUB volumes. Each title has a PDF. Machine Learning Systems has two volumes. The handbook and two web books have PDF print copies alongside their original archives.
+**26 free books** on programming, testing, automation, data science, mathematics and AI. The [books folder](books) holds 27 PDFs, six ZIP archives and two EPUB volumes. Machine Learning Systems has two volumes.
+
+## Testing and automation essentials
+
+| Priority | Book | Difficulty | Access |
+| --- | --- | --- | --- |
+| 1 | Python Testing with pytest, 2nd Edition | Beginner–Intermediate | Reference only |
+| 2 | A Practitioner’s Guide to Software Test Design | Beginner–Intermediate | Reference only |
+| 3 | Automate the Boring Stuff with Python, 3rd Edition | Beginner | [PDF print copy](books/automate-python-3.pdf) |
+| 4 | API Testing and Development with Postman, 2nd Edition | Beginner–Intermediate | Reference only |
+| 5 | Effective Software Testing | Intermediate | Reference only |
+
+The four reference titles are reading suggestions. You can find their ISBNs in the bookshelf and [SOURCES.md](SOURCES.md).
 
 ## Where to start
 
@@ -17,6 +29,7 @@ Choose a file below. On GitHub, use **Download raw file** to save it. On the boo
 
 | Book | Files |
 | --- | --- |
+| Automate the Boring Stuff with Python, 3rd Edition | [PDF print copy](books/automate-python-3.pdf) |
 | Think Python | [PDF (2nd ed.)](books/think-python-2.pdf) · [Notebooks (3rd ed.)](books/think-python.zip) |
 | Pro Git | [PDF](books/pro-git.pdf) |
 | Eloquent JavaScript | [PDF](books/eloquent-javascript.pdf) |
@@ -61,7 +74,7 @@ To get the entire collection, choose **Code → Download ZIP** and extract it. O
 
 ## Additional reading
 
-Six related titles remain outside the downloadable collection. See [SOURCES.md](SOURCES.md) for the optional reading list, credits, original editions and license terms. The computer vision source is a separate Git submodule and is excluded from the shelf.
+Six other related titles remain outside the downloadable collection. See [SOURCES.md](SOURCES.md) for the optional reading list, credits, original editions and license terms. The computer vision source is a separate Git submodule and is excluded from the shelf.
 
 ## Adding a book
 

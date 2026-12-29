@@ -2,6 +2,20 @@
 
 This is a noncommercial study collection. Return to the [bookshelf](https://manoharvit.github.io/eBooks/) to download the hosted editions. Copyright stays with the respective rights holders. No single license covers this repository. Please keep the original credits, license notices and third-party acknowledgments when sharing a book.
 
+## Testing and automation essentials
+
+The four reference entries identify books that readers can request from a library. Their full texts are outside this repository. The original jacket images identify each edition and remain the property of their rights holders.
+
+| Priority | Title | Author | Access | Original cover |
+| --- | --- | --- | --- | --- |
+| 1 | [Python Testing with pytest, 2nd Edition](https://pragprog.com/titles/bopytest2/python-testing-with-pytest-second-edition/) | Brian Okken | Reference · ISBN 9781680508604 | [Cover](https://pragprog.com/titles/bopytest2/python-testing-with-pytest-second-edition/bopytest2-500.jpg) |
+| 2 | [A Practitioner’s Guide to Software Test Design](https://us.artechhouse.com/A-Practitioners-Guide-to-Software-Test-Design-P756.aspx) | Lee Copeland | Reference · ISBN 9781580537919 | [Cover](https://images-na.ssl-images-amazon.com/images/P/158053791X.01.L.jpg) |
+| 3 | [Automate the Boring Stuff with Python, 3rd Edition](https://automatetheboringstuff.com/) | Al Sweigart | [PDF print copy](books/automate-python-3.pdf) | [Cover](https://automatetheboringstuff.com/images/cover-automate3.webp) |
+| 4 | [API Testing and Development with Postman, 2nd Edition](https://www.packtpub.com/en-us/product/api-testing-and-development-with-postman-9781804617908) | Dave Westerveld | Reference · ISBN 9781804617908 | [Cover](https://static.packt-cdn.com/products/9781804617908/cover/smaller) |
+| 5 | [Effective Software Testing](https://www.manning.com/books/effective-software-testing) | Maurício Aniche | Reference · ISBN 9781633439931 | [Cover](https://images.manning.com/360/480/resize/book/c/2968c4d-e888-4d9c-b3eb-cc74e7aa2ebb/Aniche-HI.png) |
+
+**Automate the Boring Stuff with Python, Third Edition** by Al Sweigart, No Starch Press. The [author’s web edition](https://automatetheboringstuff.com/#toc) and this print copy are shared under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). The PDF combines the introduction, 24 chapters and both appendices, including the index. It omits website advertising, reformats the text for A4, compresses illustrations and adds a linked contents page, bookmarks and page numbers. Original page references in the text and index follow the published edition.
+
 ## Additional PDF editions
 
 These PDFs are unchanged copies. The first two are second editions. Their corresponding notebook sets use the third editions. Repository links below point to project sources or companion code. They may have newer content than the archived PDFs.
