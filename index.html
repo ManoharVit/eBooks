@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Browse 20 books on computing, statistics, and artificial intelligence. Read online or download available editions.">
+<title>The Bookshelf · eBooks</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23bc4725'/%3E%3Cpath stroke='white' stroke-width='4' d='M7 7v18M14 7v18M20 7l5 18'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f8f6f0;--paper:#fffefa;--ink:#24231f;--sub:#656259;--edge:#d9d5cb;--red:#b54220;--tint:#f0ece3;color-scheme:light}
+:root[data-theme=dark]{--bg:#181a1b;--paper:#222526;--ink:#f6f1e9;--sub:#b7b6b0;--edge:#404343;--red:#ff9269;--tint:#303334;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,a,input,select{font:inherit;color:inherit}button,a,select{-webkit-tap-highlight-color:transparent;cursor:pointer;touch-action:manipulation}
+button{padding:0;background:none;border:none}a{text-decoration:none}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+svg{display:block} .icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1320px;width:89%;margin:auto}
+header{border-bottom:1px solid var(--edge)}
+nav,.row,.logo,.action,.tools,.switch,.meta,.filter,.search,footer,.actions a,.actions button{display:flex;align-items:center}
+nav{height:78px;justify-content:space-between;gap:18px}
+.logo{font:bold 29px Georgia,serif;letter-spacing:-1.4px;gap:10px}
+.logo svg{width:31px;color:var(--red)}
+.row{gap:18px}.action{gap:8px;justify-content:center;min-width:36px;height:40px;font-size:14px;font-weight:500}
+.action:hover,.action[aria-pressed=true],.mark:hover,.saved,.listTitle:hover,footer a:hover{color:var(--red)}
+[aria-pressed=true] .savedIcon,.saved .icon{fill:currentColor}
+.count{background:var(--tint);padding:1px 7px;border-radius:20px;font-size:12px;font-weight:600}
+.divider{height:23px;border-left:1px solid var(--edge)}
+.hero{display:flex;justify-content:space-between;align-items:center;padding:43px 0 39px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(52px,5.65vw,84px)/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.055em}
+h1 span{color:var(--red)}
+.hero p{font-size:17px;color:var(--sub);margin-top:12px;letter-spacing:.04px}
+.sketch{height:140px;width:300px;flex:none;margin-right:3%;color:var(--ink)}
+.tools{gap:12px;padding-bottom:23px;border-bottom:1px solid var(--edge)}
+.filter,.search,.switch{background:var(--paper);height:46px;border:1px solid var(--edge);border-radius:9px;font-size:14px}
+.filter,.search{position:relative;gap:10px}
+.filter .icon{position:absolute;top:50%;transform:translateY(-50%);right:13px;pointer-events:none;width:16px}
+select{appearance:none;background:none;border:0;cursor:pointer;padding:0 36px 0 16px;width:100%;height:100%;border-radius:9px}
+option{background:var(--paper)}
+.search{flex:1;max-width:430px;padding:0 14px;color:var(--sub)}
+.search input{border:0;background:none;padding:0;outline:none;width:100%;min-width:0;height:100%;color:var(--ink);font-size:15px}
+.search:focus-within{outline:2px solid var(--red);outline-offset:1px}
+.search input::placeholder{color:var(--sub)}
+kbd{font:13px ui-monospace,monospace;border:1px solid var(--edge);padding:1px 6px;border-radius:4px}
+.switch{padding:4px;gap:2px}.switch button{display:grid;place-items:center;color:var(--sub);height:100%;width:37px;border-radius:5px}
+.switch button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.results{margin-left:auto;white-space:nowrap;font-size:14px;color:var(--sub);padding-right:6px}
+#shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:39px clamp(26px,3.6vw,56px);padding:35px 5px 58px}
+article{min-width:0;position:relative}
+.tile{display:block;text-align:left;width:100%;border-radius:5px}
+.cover{position:relative;border-radius:3px 6px 6px 3px;display:block;isolation:isolate;overflow:hidden;aspect-ratio:210/295;background:var(--cover);color:var(--text);box-shadow:0 1px 1px #210f0538,0 4px 6px -3px #210f054d,2px 10px 16px -9px #18110566;transition:transform .22s,box-shadow .22s}
+.cover:after,.cover:before{content:'';position:absolute;inset:0;pointer-events:none}
+.cover:after{background:linear-gradient(90deg,#0004,transparent 1%,#fff2 2%,#fff1 3%,#0002 4.3%,#0003 4.85%,#fff2 5.45%,transparent 7%,transparent 98%,#ffffff12 99%,#0001);box-shadow:inset 0 1px 1px #fff3,inset 0 -1px 1px #0002;border-radius:inherit}
+.cover:before{opacity:.24;mix-blend-mode:soft-light;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.95' d='M0 0h150v150H0z'/%3E%3C/svg%3E")}
+.cover svg{width:100%;height:auto}
+@media(hover:hover){.tile:hover .cover{transform:translateY(-5px) rotate(-.6deg);box-shadow:1px 5px 6px -4px #0004,3px 15px 24px -10px #1d140955}}
+.meta{font-size:13px;letter-spacing:.1px;gap:7px;color:var(--sub);padding-right:32px;min-height:38px;margin-top:10px}
+.meta .icon{width:16px;height:16px}
+.mark{display:grid;place-items:center;width:40px;height:40px;position:absolute;bottom:0;right:-9px}
+.mark .icon{width:19px;height:19px}
+.listTitle{display:none}
+#shelf.list{display:block;padding-top:0}
+.list article{display:flex;align-items:center;gap:22px;border-bottom:1px solid var(--edge);padding:18px 0}
+.list .tile{display:flex;align-items:center;gap:24px;flex:1}
+.list .cover{width:62px;flex:none;border-radius:2px}
+.list .listTitle{display:block;font:22px/1.2 Georgia,serif;letter-spacing:-.6px}
+.list .meta{margin:0;width:144px;padding:0}
+.list .mark{position:static}
+.empty{text-align:center;padding:60px 0 110px;color:var(--sub)}
+.empty h2{font:34px Georgia,serif;color:var(--ink)}
+.empty p{margin:12px 0 22px}.empty button{font-weight:bold;color:var(--red)}
+footer{gap:20px;justify-content:space-between;border-top:1px solid var(--edge);padding:26px 0 40px;color:var(--sub);font-size:13px}
+footer a{text-decoration:underline;text-underline-offset:3px}
+dialog{background:var(--paper);color:var(--ink);width:min(720px,94%);max-width:none;padding:0;border:1px solid var(--edge);border-radius:16px;box-shadow:0 20px 100px #0003}
+dialog::backdrop{background:#13131399;backdrop-filter:blur(3px)}
+.details{display:grid;grid-template-columns:35% 1fr;align-items:center;gap:36px;padding:55px 38px 44px}
+.close{position:absolute;right:10px;top:8px}
+.topic{color:var(--red);font-weight:600;font-size:13px;margin-bottom:9px}
+.details h2{font:34px/1.08 Georgia,serif;letter-spacing:-1.1px}
+.details p{color:var(--sub);margin:15px 0}
+.actions{display:grid;gap:8px;margin-top:20px}
+.actions a,.actions button{border:1px solid var(--edge);padding:11px 10px;border-radius:7px;justify-content:center;gap:7px;font-size:14px;font-weight:500}
+.actions .primary{background:var(--ink);color:var(--paper)}
+.actions button:disabled{opacity:.65;cursor:wait}
+.actions a:hover,.actions button:hover{border-color:var(--ink)}
+#status{font-size:13px;margin:10px 0 0;overflow-wrap:anywhere}
+#status a{text-decoration:underline;color:var(--red)}
+body:has(dialog[open]){overflow:hidden}
+[hidden]{display:none!important}
+@media(max-width:1050px){#shelf{grid-template-columns:repeat(4,minmax(0,1fr))}.wrap{width:91%}.sketch{width:240px;height:120px;margin-right:0}.hero p{font-size:16px}.tools{gap:9px}.filter select{padding-left:12px}}
+@media(max-width:820px){#shelf{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:34px 0}.hero p{max-width:350px}.sketch{width:215px}.tools{flex-wrap:wrap}.search{flex:0 0 100%;max-width:none}.search input{font-size:16px}kbd{display:none}.filter select{width:auto;max-width:165px}.details{gap:24px;padding:42px 28px 30px}}
+@media(max-width:600px){.wrap{width:90%}nav{height:64px;gap:6px}.logo{font-size:24px;gap:6px}.logo svg{width:25px}.row{gap:8px}.row .action{font-size:13px;gap:5px;min-width:32px}.divider{margin:0 3px}.githubLabel,.sketch,.results{display:none}.hero{padding:29px 0 24px}.hero h1{font-size:clamp(37px,11vw,55px)}.hero p{font-size:15px;margin-top:9px;max-width:325px}.tools{gap:8px;padding-bottom:18px}.filter{flex:1;min-width:0}.filter select{width:100%;min-width:0;padding:0 23px 0 9px;font-size:13px}.filter .icon{right:7px;width:14px}.switch button{width:30px}.switch .icon{width:16px}.switch,.filter{height:41px}#shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 22px;padding:24px 1px 44px}.meta{margin-top:6px;gap:5px;font-size:12px;padding-right:22px}.mark{right:-11px}.list article,.list .tile{gap:12px}.list .listTitle{font-size:19px}.list .cover{width:48px}.list .meta{display:none}.details{display:flex;flex-direction:column;padding:30px 22px 23px;gap:22px}.details .cover{width:120px}.details h2{font-size:27px}.details p{font-size:14px;margin:12px 0}.actions{margin-top:14px}.topic{margin:0 0 5px}footer{font-size:12px}.actions a,.actions button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Library">
+<a href="./" class="logo" aria-label="eBooks home"><svg viewBox="0 0 34 32" fill="currentColor"><rect x="1" y="3" width="6" height="27" rx="1"/><rect x="10" y="1" width="6" height="29" rx="1"/><path d="M18 5l6-2 9 25-6 2z"/><path stroke="var(--bg)" d="M1 9h6M10 24h6M20 10l6-2"/></svg>eBooks</a>
+<div class="row"><button class="action" id="saved" aria-pressed="false"><span data-icon="bookmark"></span>Saved <span class="count">0</span></button><span class="divider"></span>
+<button class="action" id="theme" aria-label="Toggle dark mode"></button>
+<a class="action" href="https://github.com/ManoharVit/eBooks" aria-label="GitHub repository" target="_blank" rel="noopener"><span data-icon="github"></span><span class="githubLabel">GitHub</span></a></div>
+</nav></header>
+<main class="wrap">
+<section class="hero"><div><h1>The Bookshelf<span>.</span></h1><p>20 books on programming, data science, and AI.</p></div>
+<svg class="sketch" viewBox="0 0 320 150" aria-hidden="true" id="sketch"></svg>
+</section>
+<section class="tools" aria-label="Find books">
+<label class="search"><span data-icon="search"></span><input id="query" type="search" placeholder="Search books..." aria-label="Search books"><kbd>/</kbd></label>
+<label class="filter"><select id="topic" aria-label="Topic"><option value="">All topics</option></select><span data-icon="down"></span></label>
+<label class="filter"><select id="format" aria-label="Format"><option value="">All formats</option></select><span data-icon="down"></span></label>
+<span class="results" aria-live="polite"></span>
+<div class="switch" role="group" aria-label="View"><button id="grid" aria-label="Grid view" aria-pressed="true" data-icon="grid"></button><button id="list" aria-label="List view" aria-pressed="false" data-icon="list"></button></div>
+</section>
+<section id="shelf" aria-label="Books"></section>
+<div class="empty" hidden><h2></h2><p></p><button>Show all books</button></div>
+<noscript>Enable JavaScript to browse or open <a href="https://github.com/ManoharVit/eBooks">the repository catalog</a>.</noscript>
+</main>
+<footer class="wrap"><span>eBooks · 20 titles</span><a href="https://github.com/ManoharVit/eBooks/blob/main/SOURCES.md">Credits &amp; licenses</a></footer>
+<dialog aria-labelledby="booktitle"><button class="action close" aria-label="Close details" data-icon="close"></button><div class="details"><div id="art"></div><div><div class="topic"></div><h2 id="booktitle"></h2><p id="summary"></p><div class="actions"></div><p id="status" role="status"></p></div></div></dialog>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const icons={
+bookmark:'<path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4Z"/>',
+grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+list:'<path d="M8 5h13M8 12h13M8 19h13M3 5h.8M3 12h.8M3 19h.8"/>',
+search:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
+github:'<path fill="currentColor" stroke="none" d="M12 .85A11.4 11.4 0 008.4 23c.58.1.78-.25.78-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.18 1.77 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.74-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.46-2.28 1.19-3.08-.12-.3-.52-1.46.11-3.04 0 0 .98-.32 3.16 1.18a11 11 0 015.74 0c2.2-1.5 3.15-1.18 3.15-1.18.64 1.58.25 2.74.13 3.04.74.8 1.18 1.82 1.18 3.08 0 4.41-2.7 5.38-5.26 5.67.42.36.79 1.06.79 2.14v3.01c0 .31.2.67.79.56A11.4 11.4 0 0012 .85"/>',
+close:'<path d="m6 6 12 12M6 18 18 6"/>',down:'<path d="m6 9 6 6 6-6"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M19 19l-1.4-1.4M5 19l1.4-1.4M19 5l-1.4 1.4"/>',
+moon:'<path d="M21 13A9 9 0 0111 3 9.1 9.1 0 1021 13Z"/>',
+file:'<path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h5"/>',
+web:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+download:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
+external:'<path d="M6 18 18 6M7 6h11v11"/>',
+code:'<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>',
+book:'<path d="M12 6C9 4 6 4 2 4v14c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v14"/>'
+};
+const icon=k=>'<svg class="icon '+(k==='bookmark'?'savedIcon':'')+'" aria-hidden="true" viewBox="0 0 24 24">'+icons[k]+'</svg>';
+all('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));
+const times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const num=n=>String(n).padStart(2,'0');
+// A small pen-and-ink still life. Reuse the hatching for the edges of each book.
+function stack(x,y,w,h,angle,flip,ink){
+ const edge=w-6;
+ return `<g transform="translate(${x} ${y}) rotate(${angle})"><g transform="${flip?'translate('+w+' 0) scale(-1 1)':''}"><path fill="${ink}" d="M0 0H${w}v3h-4v${h-6}h4v3H0q-11 -${h/2} 0 -${h}Z"/>
+ <path fill="var(--bg)" d="M47 3H${edge}q-4 ${h/2-3} 0 ${h-6}H47Q39 ${h/2} 47 3Z"/>
+ <g stroke-width=".55">${times(h-7,i=>'<path opacity=".8" d="M46 '+(4+i)+'h'+(7+(i*37)%(w-56))+' M'+(edge-4)+' '+(4+i)+'h-'+(3+i*13%34)+'"/>')}</g>
+ <path stroke="var(--bg)" d="M3 3q-6 8-1 ${h-7}M6 3q-6 8-1 ${h-7}M33 3v${h-6}M36 3v${h-6}"/>
+ </g></g>`;
+}
+$('#sketch').innerHTML=`<g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round">
+${times(7,i=>'<path stroke-width=".65" d="M'+(20+i*13%47)+' '+(133+i)+'h'+(263-i*9)+'"/>')}
+${stack(56,105,194,28,1,0,'currentColor')}
+${stack(39,86,192,22,-1,0,'var(--red)')}
+${stack(68,57,165,24,1,1,'currentColor')}
+<path d="M190 74h11q-4 9-4 27l-5-5-6 4q0-16 4-26Z" stroke="none" fill="var(--red)"/>
+<g transform="translate(82,1)"><path d="M17 19C-7 14 3 47 25 42M17 23C0 18 9 38 22 38" fill="var(--bg)"/>
+<path d="M17 17Q16 43 32 52v4q13 3 26 0v-4Q73 43 73 17Z" fill="var(--bg)"/>
+<ellipse cx="45" cy="17" rx="28" ry="4.3" fill="var(--bg)"/><ellipse cx="45" cy="18.3" rx="24" ry="2.3" fill="currentColor"/>
+${times(16,i=>'<path stroke-width=".65" d="M'+(18+i*1.3)+' '+(20+i%3)+'q1 21 '+(14-i*.4)+' '+(32-i%4)+'"/>')}
+<path d="M32 52q13 3 26 0M22 38q20 7 46 1" stroke-width=".7"/></g>
+<path d="M228 89q23-56 54-71M251 49l-3-21m15 9 23-5m-46 40 41-20m-48 31 3-37M252 65l17-21"/>
+${[[237,63,-21],[249,42,-5],[265,35,34],[276,34,72],[260,61,50],[276,55,79],[244,67,2],[271,27,60],[236,79,66],[255,57,32]].map(([x,y,r],i)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0Q-10-13 1-25Q9-11 0 0" fill="currentColor"/><path d="M0-1L1-20" stroke="var(--bg)" stroke-width=".65"/></g>`).join('')}
+<path d="M56 34v15m-6-8h12M212 19v12m-5-6h10M20 102v8m-4-4h8" stroke="var(--red)"/></g>`;
+const topics=['Programming','Data science','Mathematics','Machine learning','Deep learning','Language','Computer vision','AI systems','Decision making'];
+const formats=['Notebooks','PDF','Online','HTML','EPUB'];
+const manifest=[{"name":"think-python.zip","files":["books/think-python.zip"],"sha256":"14a573936a0bc85f4c8c4803c7e6eb9fa7479accc0d9f80ba1dc4ada76406607","bytes":584398},{"name":"pro-git.pdf","files":["parts/pro-git.pdf/pro-git.pdf.001","parts/pro-git.pdf/pro-git.pdf.002"],"sha256":"403f4051cdca2c585361d85f6e87d5dd87d8c544fc91dced007711babe81e8ef","bytes":18847129},{"name":"think-stats.zip","files":["books/think-stats.zip"],"sha256":"373ebb6e0a7459b6e9a7d6d971b20076a75c2c0316d322c685a79e852d7110e9","bytes":229652},{"name":"python-data-science-handbook.zip","files":["books/python-data-science-handbook.zip"],"sha256":"e8e5e452fd87264f9a690f582c31b58bc5a5c2cddeca29fa7c6b25dd3574a1d2","bytes":11175717},{"name":"neural-networks-and-deep-learning.pdf","files":["parts/neural-networks-and-deep-learning.pdf/neural-networks-and-deep-learning.pdf.001","parts/neural-networks-and-deep-learning.pdf/neural-networks-and-deep-learning.pdf.002"],"sha256":"a6294361d0a694ec533331b12778058d05d34da60943f0e1b55a1d5b9a4ecb9d","bytes":14102531},{"name":"little-book-of-deep-learning.pdf","files":["books/little-book-of-deep-learning.pdf"],"sha256":"a5dcbff3eb090dc55bd05d969f610c97a63983d6c07bd736c06d24132019e5e6","bytes":4747258},{"name":"understanding-deep-learning.pdf","files":["parts/understanding-deep-learning.pdf/understanding-deep-learning.pdf.001","parts/understanding-deep-learning.pdf/understanding-deep-learning.pdf.002"],"sha256":"f8237d393163900fa8e43210e680a3f987b45ccac7750b372e156fae3df0bf32","bytes":22344992},{"name":"nlp-with-python.zip","files":["parts/nlp-with-python.zip/nlp-with-python.zip.001","parts/nlp-with-python.zip/nlp-with-python.zip.002"],"sha256":"5ea84c8accf7f8b40e73f63932bf07ba0273b37505bda400b26095058822602d","bytes":17303561},{"name":"interpretable-machine-learning.zip","files":["parts/interpretable-machine-learning.zip/interpretable-machine-learning.zip.001","parts/interpretable-machine-learning.zip/interpretable-machine-learning.zip.002"],"sha256":"a4c8dd093e03c95436928b00304859db3ca2305e3314ab946975846e27126f82","bytes":22555968},{"name":"ml-systems-vol-1.epub","files":["books/ml-systems-vol-1.epub"],"sha256":"bfe66a7541f787dc35fec47c680eccec68aed991c241e6ce77b9f605eb14ecc1","bytes":11901124},{"name":"ml-systems-vol-2.epub","files":["books/ml-systems-vol-2.epub"],"sha256":"cc5e1183c6e55564636b2ba8e88fc1dc5cf73c0cfaf91ed28c7ce58cbda2ede7","bytes":10569578},{"name":"reinforcement-learning.pdf","files":["parts/reinforcement-learning.pdf/reinforcement-learning.pdf.001","parts/reinforcement-learning.pdf/reinforcement-learning.pdf.002","parts/reinforcement-learning.pdf/reinforcement-learning.pdf.003","parts/reinforcement-learning.pdf/reinforcement-learning.pdf.004"],"sha256":"f1df4739245b64b2411932d76f3f996e687f674cc51040f84f0fb1ff02fb4e4d","bytes":43634706},{"name":"artificial-intelligence.zip","files":["books/artificial-intelligence.zip"],"sha256":"f47fb38df380d33d7ebca746298b33c206630de9bbcadb6a2d677a5aa78d4b7d","bytes":9299348},{"name":"algorithms-for-decision-making.pdf","files":["parts/algorithms-for-decision-making.pdf/algorithms-for-decision-making.pdf.001","parts/algorithms-for-decision-making.pdf/algorithms-for-decision-making.pdf.002"],"sha256":"4941750da32a67982489a7e5ec154a1b519f926fa4513ceb943b15dc99ecd53a","bytes":12758822},{"name":"probabilistic-machine-learning.pdf","files":["parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.001","parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.002","parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.003","parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.004","parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.005","parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.006","parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.007","parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.008"],"sha256":"89749245bc8065d7575f990815c621a091de3facca1585168fc0369542742dcf","bytes":92323940}];
+// Cover lines, topic, format, file index, palette, type size, short description.
+const data=[
+['Think|Python',0,0,0,'104e49 fff4da f4b651',41,'Learn Python by working through functions, recursion, data structures and small programs. Start with the first Jupyter notebook.'],
+['Pro Git',0,1,1,'dc4a23 fff6df 2c231f',43,'Follow a change from your working directory to a commit, then use branches, merges and remotes to collaborate.'],
+['Think|Stats',1,0,2,'edb745 24231d fff6df',42,'Use Python to explore distributions, compare samples and test hypotheses with real datasets.'],
+['Python Data|Science|Handbook',1,0,3,'233f78 fff4df 8dc3e3',29,'Work through examples of array operations, data cleaning, visualization and model fitting in Jupyter notebooks.'],
+['Mathematics|for Machine|Learning',2,2,-1,'64394a fff1d9 f6bd89',28,'Connect linear algebra, calculus, probability and optimization to the models that use them.'],
+['An Introduction|to Statistical|Learning',3,2,-1,'abd1cf 173b40 205d67',24,'Study regression, classification, resampling and model selection through practical examples.'],
+['Neural Networks|and Deep|Learning',4,1,4,'2b3137 f8ead2 f9a668',24,'Build a network to recognize handwritten digits and trace the calculations behind backpropagation. The PDF is a static capture.'],
+['The Little Book|of Deep|Learning',4,1,5,'efe1c5 24241d c45531',26,'A compact, phone-friendly overview of neural networks, training, architectures and generative models.'],
+['Understanding|Deep Learning',4,1,6,'a7372a f9eddb f7c589',26,'Explore how deep networks learn, why training can fail and how modern generative models work.'],
+['Deep|Learning',4,2,-1,'2a6548 fff2cf bfd870',37,'Move from the mathematical foundations of deep learning to optimization, sequence modeling and research topics.'],
+['Natural Language|Processing with|Python',5,3,7,'b3bf68 212e25 f9f1cf',23,'Analyze text with Python and NLTK, from tokenization and tagging to parsing. After extraction, open book/index.html.'],
+['Speech and|Language|Processing',5,2,-1,'194d69 f6efdd 8ad4e7',31,'Explore speech recognition, language modeling and the methods behind conversational systems.'],
+['Foundations of|Computer Vision',6,2,-1,'f1d0a2 333136 b1442b',24,'Study image formation, filtering, geometry and recognition. The online edition includes illustrations. The separate source download is several gigabytes.'],
+['Interpretable|Machine|Learning',3,3,8,'643743 ffeacb ebaaa1',27,'Compare methods for explaining predictions, from interpretable models to feature importance and local explanations. Extract the archive and open index.html.'],
+['Machine|Learning|Systems',7,4,9,'264d45 f8f4db e9b858',33,'Follow the path from a model to a deployed system. Volume one introduces the engineering foundations. Volume two covers scaling.'],
+['Reinforcement|Learning',8,1,11,'d47434 251f19 ffe1ae',26,'Study how agents learn from rewards through bandits, value functions, temporal differences and policy gradients.'],
+['Artificial|Intelligence',7,3,12,'343764 fff0d2 afacde',31,'Explore computational agents, search, reasoning and planning. Open ArtInt3e.html after extraction.'],
+['Algorithms for|Decision Making',8,1,13,'e5d7b2 252e33 b14524',24,'Work through algorithms for choosing actions under uncertainty, from single decisions to multiagent problems.'],
+['Probabilistic|Machine|Learning',3,1,14,'1c5d71 f8efd8 e6b06e',28,'Approach prediction and inference through probability, from linear models to neural networks.'],
+['Information Theory,|Inference, and|Learning Algorithms',2,2,-1,'a63821 fff3de ffca71',19,'Connect entropy, data compression and error correction with inference and learning. The online edition is for on-screen reading.']
+];
+const full={15:'Reinforcement Learning: An Introduction',16:'Artificial Intelligence: Foundations of Computational Agents',18:'Probabilistic Machine Learning: An Introduction'};
+const books=data.map(([lines,t,f,file,pal,size,description],i)=>({i,lines:lines.split('|'),title:full[i]||lines.replaceAll('|',' '),topic:topics[t],format:formats[f],file,pal:pal.split(' ').map(x=>'#'+x),size,description}));
+function drawing(n,c,a,b){
+ const circle=(x,y,r,col)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`;
+ const path=(d,col,w=1)=>`<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none"/>`;
+ const wave=(offset,phase)=>times(36,i=>path(`M-4 ${offset+i*3}Q${53+i*.6} ${offset-75+i*4+phase} 115 ${offset+i*1.6}T230 ${offset-19+i*3.2}`,c,.92));
+ const orbit=(x,y,rx,ry,rot,col)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${x} ${y})" fill="none" stroke="${col}" stroke-width=".9"/>`;
+ const cube=(x,y,r)=>`<g transform="translate(${x} ${y}) scale(${r})" stroke="${b}" stroke-width=".9"><path fill="${a}" d="M0-20 35 0 0 20-35 0Z"/><path fill="${c}" d="M-35 0 0 20V60L-35 40Z"/><path fill="${a}" fill-opacity=".38" d="M0 20 35 0V40L0 60Z"/></g>`;
+ const net=()=>times(3,k=>times(4+k%2,j=>times(5-k%2,i=>path(`M${44+k*45} ${154+j*26-13*(k%2)}L${89+k*45} ${154+i*26-13*((k+1)%2)}`,c,.55))))+times(4,k=>times(4+k%2,j=>circle(44+k*45,154+j*26-13*(k%2),4.3,a)));
+ switch(n){
+ case 0:return circle(143,157,30,a)+wave(209,0);
+ case 1:return path('M49 314V115Q49 91 25 91H-5 M49 191C49 147 106 172 106 126V96M49 251C49 199 166 230 166 167V134',a,5)+path('M106 127C106 169 166 152 166 193V304',c,5)+[[49,132],[49,190],[49,250],[106,96],[166,135],[166,222],[166,276]].map(([x,y],i)=>circle(x,y,11,i>4?c:a)+circle(x,y,5,b)).join('');
+ case 2:return times(39,i=>{let x=14+i*5,h=7+104*Math.exp(-(((i-20)/9)**2));return path('M'+x+' 253v-'+h,c,2.5)})+path('M9 243C75 243 73 134 114 134S150 243 215 243',a,2.2)+path('M15 258H205',c);
+ case 3:return times(4,j=>times(4-j,i=>cube(56+36*i+18*j,251-31*j,.53)));
+ case 4:return times(34,i=>orbit(112,204,77,25,i*5.3,a))+circle(112,204,6,c);
+ case 5:return times(70,i=>circle(18+i*83%181,249-i*83%181*.48+Math.sin(i*5)*29,1.7+i%3*.55,i%4?c:a))+path('M13 250L211 151',a,2);
+ case 6:return net();
+ case 7:return times(13,i=>`<rect x="${55+i*3.8}" y="${145+i*3.8}" width="${113-i*7.6}" height="${113-i*7.6}" transform="rotate(${i*5} 111 201)" stroke="${i%3?c:a}" fill="none" stroke-width="1.6"/>`);
+ case 8:return times(34,i=>orbit(110,150+3.3*i,65-i*.52,21,35-i*2,a));
+ case 9:return times(8,i=>cube(108+Math.sin(i)*28,130+16*i,.78));
+ case 10:return times(6,i=>times(8,j=>circle(26+24*j,143+22*i,1+(i*j+3*j+i*2)%10,i===j?a:c)));
+ case 11:return times(54,i=>{const d=6+Math.abs(Math.cos(i*.31)*Math.sin(i*.055))*50;return path('M'+(15+i*3.6)+' '+(206-d)+'v'+2*d,i%4?a:c,2)});
+ case 12:return times(18,i=>orbit(110,194,82-i*2.9,45-i*2,0,c))+circle(110,194,26,a)+circle(110,194,12,c)+circle(119,184,5,b);
+ case 13:return times(14,i=>path('M18 '+(133+i*9)+'h'+(27+(i*57)%142),i%4?a:c,5))+path('M91 119v148',c,1);
+ case 16:return times(24,i=>{let t=Math.PI*i/12,x=110+77*Math.cos(t),y=194+77*Math.sin(t);return path('M'+x+' '+y+'L'+(110+77*Math.cos(2*t))+' '+(194+77*Math.sin(2*t)),c,.8)+circle(x,y,3,a)});
+ case 18:return times(27,i=>orbit(111+Math.sin(i/5)*17,203+Math.cos(i/5)*12,77-i*2.6,56-i*1.8,30-i*2,a));
+ case 14:return times(6,i=>path(`M42 ${174+i*16}l68 -31 68 31-68 31Z`,i%2?a:c,1.5));
+ case 15:return times(9,i=>times(7,j=>path(`M${17+22*i} ${122+22*j}l${(i*i+j)%3===0?'18 18':'-1 0m1 18 18 -18'}`,c,2.3)))+circle(106,188,10,a);
+ case 17:return times(4,i=>times(2**i,j=>{let w=192/(2**i),x=111-96+w*(j+.5),y=111+i*38;return path(`M${x-w/4} ${y+38}L${x} ${y}l${w/4} 38`,c,1.3)+circle(x,y,5,a)}));
+ default:return wave(174,55)+circle(159,151,16,a);
+ }
+}
+function cover(book){
+ const {i,lines,pal:[b,c,a],size}=book;
+ const y0=52;
+ return `<span class="cover" aria-hidden="true" style="--cover:${b};--text:${c}"><svg viewBox="0 0 210 295" fill="currentColor">
+ <text x="22" y="23" font-family="Arial,sans-serif" font-size="7" letter-spacing="1.5">VOL. ${num(i+1)}</text>
+ <path d="M179 15v9m4-10v10m4-9 3 9" stroke="currentColor" stroke-width="2.25"/>
+ <g font-family="Georgia,Times New Roman,serif" font-size="${size}" letter-spacing="-.045em">${lines.map((line,j)=>`<text x="20" y="${y0+(size-21)*.72+j*size*.97}">${line}</text>`).join('')}</g>
+ <g>${drawing(i,c,a,b)}</g></svg></span>`;
+}
+const pref=(key,defaultValue)=>{try{return localStorage.getItem('ebooks.'+key)||defaultValue}catch{return defaultValue}};
+function save(key,value){try{localStorage.setItem('ebooks.'+key,value)}catch{}}
+const saved=new Set(pref('saved','').split(',').filter(Boolean).map(Number));
+let savedOnly=false;
+function setTheme(theme){
+ document.documentElement.dataset.theme=theme;
+ $('#theme').innerHTML=icon(theme==='light'?'moon':'sun');
+ $('#theme').setAttribute('aria-label',theme==='light'?'Use dark mode':'Use light mode');
+ save('theme',theme);
+}
+setTheme(pref('theme','light'));
+$('#theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='light'?'dark':'light');
+function setView(mode){
+ $('#shelf').classList.toggle('list',mode==='list');
+ for(const id of ['grid','list'])$('#'+id).setAttribute('aria-pressed',String(mode===id));
+ save('view',mode);
+}
+setView(pref('view','grid'));
+for(const id of ['grid','list'])$('#'+id).onclick=()=>setView(id);
+function update(){
+ const q=$('#query').value.trim().toLowerCase(),t=$('#topic').value,f=$('#format').value;
+ const visible=books.filter(b=>(!savedOnly||saved.has(b.i))&&(!t||b.topic===t)&&(!f||b.format===f)&&(b.title+' '+b.topic+' '+b.description+' '+b.format).toLowerCase().includes(q));
+ $('.count').textContent=saved.size;
+ $('#saved').setAttribute('aria-pressed',String(savedOnly));
+ $('.results').textContent=visible.length+(visible.length===1?' book':' books');
+ $('#shelf').hidden=!visible.length;
+ $('.empty').hidden=!!visible.length;
+ const blank=savedOnly&&!saved.size;
+ $('.empty h2').textContent=blank?'No saved books yet':'No matching books';
+ $('.empty p').textContent=blank?'Use the bookmark under a cover to save it on this device.':'Try a different search or clear your filters.';
+ for(const book of books){
+  const el=$('#b'+book.i),mark=el.querySelector('.mark');
+  el.hidden=!visible.includes(book);
+  mark.classList.toggle('saved',saved.has(book.i));
+  mark.setAttribute('aria-pressed',String(saved.has(book.i)));
+  mark.setAttribute('aria-label',(saved.has(book.i)?'Unsave ':'Save ')+book.title);
+ }
+}
+function reset(){ $('#query').value=$('#topic').value=$('#format').value='';update() }
+$('.empty button').onclick=()=>{savedOnly=false;reset()};
+$('#saved').onclick=()=>{savedOnly=!savedOnly;reset()};
+for(const [id,options] of [['topic',topics],['format',formats]]){
+ const el=$('#'+id);
+ options.forEach(name=>el.add(new Option(name,name)));
+ el.onchange=update;
+}
+$('#query').oninput=update;
+document.addEventListener('keydown',e=>{
+ if(e.key==='/'&&!e.metaKey&&!e.altKey&&!e.ctrlKey&&!$('dialog').open&&!['INPUT','SELECT'].includes(e.target.tagName)){e.preventDefault();$('#query').focus()}
+});
+const modal=$('dialog');
+let request;
+const raw='https://raw.githubusercontent.com/ManoharVit/eBooks/f4f10f9107ef468379086719fa6c6cd0960b9c68/';
+const cache={};
+async function readingLink(book,el,signal){
+ try{
+  if(!cache.sources){
+   const r=await fetch(location.protocol==='file:'?raw+'SOURCES.md':'./SOURCES.md',{signal});
+   if(!r.ok)throw Error();
+   cache.sources=await r.text();
+  }
+  const entry=cache.sources.split('| ['+book.title+'](')[1];
+  if(entry){
+   const url=new URL(entry.split(')')[0]);
+   if(url.protocol==='https:'){el.href=url.href;el.innerHTML='Read online '+icon('external')}
+  }
+ }catch{ /* The credits page also contains all reading links. */ }
+}
+async function download(item,btn,signal){
+ const status=$('#status'),label=btn.innerHTML;
+ const buttons=all('.actions button');
+ buttons.forEach(b=>b.disabled=true);
+ try{
+  status.textContent='Preparing download…';
+  const buffer=new Uint8Array(item.bytes);
+  let offset=0;
+  for(const file of item.files){
+   const r=await fetch(raw+file,{signal});
+   if(!r.ok)throw Error('Request failed');
+   const reader=r.body.getReader();
+   for(;;){
+    const {done,value}=await reader.read();
+    if(done)break;
+    buffer.set(value,offset);offset+=value.length;
+    btn.textContent='Downloading '+Math.floor(100*offset/item.bytes)+'%';
+   }
+  }
+  if(offset!==item.bytes)throw Error('Size mismatch');
+  btn.textContent='Verifying…';
+  const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',buffer));
+  if([...bytes].map(v=>v.toString(16).padStart(2,'0')).join('')!==item.sha256)throw Error('Hash mismatch');
+  if(signal.aborted)return;
+  const type=item.name.endsWith('.pdf')?'application/pdf':item.name.endsWith('.epub')?'application/epub+zip':'application/zip';
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([buffer],{type}));
+  link.download=item.name;link.textContent='Save verified file';
+  status.replaceChildren('Download ready. ',link);
+  link.click();
+  signal.addEventListener('abort',()=>setTimeout(()=>URL.revokeObjectURL(link.href),60000),{once:true});
+ }catch(e){
+  if(!signal.aborted)status.innerHTML='Download could not be verified. Try again or use the <a href="https://github.com/ManoharVit/eBooks#read-offline" target="_blank" rel="noopener">offline instructions</a>.';
+ }finally{buttons.forEach(b=>b.disabled=false);btn.innerHTML=label}
+}
+function openBook(b){
+ request?.abort();request=new AbortController();
+ const signal=request.signal;
+ $('#art').innerHTML=cover(b);
+ $('.topic').textContent=b.topic+' · '+b.format;
+ $('#booktitle').textContent=b.title;
+ $('#summary').textContent=b.description;
+ $('#status').textContent='';
+ const area=$('.actions');
+ area.innerHTML='<a class="primary" target="_blank" rel="noopener" href="https://github.com/ManoharVit/eBooks/blob/main/SOURCES.md#credits-and-reading-links">Find reading link '+icon('external')+'</a>';
+ readingLink(b,area.firstElementChild,signal);
+ if(b.file>=0){
+  const files=b.format==='EPUB'?manifest.slice(b.file,b.file+2):[manifest[b.file]];
+  files.forEach((entry,i)=>{
+   const btn=document.createElement('button');
+   btn.innerHTML=icon('download')+'Download '+(files.length>1?'Vol. '+(i+1):entry.name.split('.').pop().toUpperCase())+' · '+(entry.bytes/1e6).toFixed(1)+' MB';
+   btn.onclick=()=>download(entry,btn,signal);area.append(btn);
+  });
+ }
+ if(b.i===12)area.insertAdjacentHTML('beforeend','<a href="https://github.com/ManoharVit/eBooks#computer-vision" target="_blank" rel="noopener">Get the Quarto files '+icon('external')+'</a>');
+ modal.showModal();modal.scrollTop=0;
+}
+$('.close').onclick=()=>modal.close();
+modal.addEventListener('close',()=>request?.abort());
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+const symbols={PDF:'file',HTML:'code',Online:'web',EPUB:'book',Notebooks:'code'};
+for(const b of books){
+ const card=document.createElement('article');card.id='b'+b.i;
+ card.innerHTML=`<button class="tile" aria-label="View ${b.title}">${cover(b)}<span class="listTitle">${b.title}</span></button>
+ <div class="meta">${icon(symbols[b.format])}${b.format==='Online'?'Online':b.format}</div>
+ <button class="mark">${icon('bookmark')}</button>`;
+ card.querySelector('.tile').onclick=()=>openBook(b);
+ card.querySelector('.mark').onclick=()=>{
+  if(saved.has(b.i))saved.delete(b.i);else saved.add(b.i);
+  save('saved',[...saved].join(','));update();
+  if(card.hidden)$('#saved').focus();
+ };
+ $('#shelf').append(card);
+}
+update();
+</script>
+</body>
+</html>
