@@ -1,6 +1,35 @@
 # Sources and licenses
 
-This is a noncommercial study collection. The [catalog](README.md) lists each book’s authors and reading link. Copyright stays with the respective rights holders. No single license covers this repository. Please keep the original credits, license notices and third-party acknowledgments when sharing a book.
+This is a noncommercial study collection. Return to the [catalog](README.md) for offline reading instructions. Copyright stays with the respective rights holders. No single license covers this repository. Please keep the original credits, license notices and third-party acknowledgments when sharing a book.
+
+## Credits and reading links
+
+Select a title to open its reading page. Five titles are available only through external links because public redistribution rights could not be confirmed.
+
+| Title | Authors | Access |
+| --- | --- | --- |
+| [Think Python](https://allendowney.github.io/ThinkPython/) | Allen B. Downey | See edition details below |
+| [Pro Git](https://git-scm.com/book/en/v2) | Scott Chacon and Ben Straub | [direct download](https://github.com/progit/progit2/releases/download/2.1.450/progit.pdf) |
+| [Think Stats](https://allendowney.github.io/ThinkStats/) | Allen B. Downey | See edition details below |
+| [Python Data Science Handbook](https://jakevdp.github.io/PythonDataScienceHandbook/) | Jake VanderPlas | See edition details below |
+| [Mathematics for Machine Learning](https://mml-book.github.io/) | Marc Peter Deisenroth, A. Aldo Faisal and Cheng Soon Ong | [personal PDF](https://mml-book.github.io/book/mml-book.pdf) |
+| [An Introduction to Statistical Learning](https://www.statlearning.com/) | Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani and Jonathan Taylor | [Python edition](https://hastie.su.domains/ISLP/ISLP_website.pdf.download.html) |
+| [Neural Networks and Deep Learning](https://nielsensdeeplearningbook.org/book/) | Michael Nielsen | See edition details below |
+| [The Little Book of Deep Learning](https://fleuret.org/francois/lbdl.html) | François Fleuret | See edition details below |
+| [Understanding Deep Learning](https://udlbook.github.io/udlbook/) | Simon J. D. Prince | [direct download](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf) |
+| [Deep Learning](https://www.deeplearningbook.org/) | Ian Goodfellow, Yoshua Bengio and Aaron Courville | Online chapters |
+| [Natural Language Processing with Python](https://www.nltk.org/book/) | Steven Bird, Ewan Klein and Edward Loper | See edition details below |
+| [Speech and Language Processing](https://web.stanford.edu/~jurafsky/slp3/) | Dan Jurafsky and James H. Martin | [draft PDF](https://web.stanford.edu/~jurafsky/slp3/ed3book_aug26.pdf) |
+| [Foundations of Computer Vision](https://visionbook.mit.edu/) | Antonio Torralba, Phillip Isola and William T. Freeman | See edition details below |
+| [Interpretable Machine Learning](https://christophm.github.io/interpretable-ml-book/) | Christoph Molnar | See edition details below |
+| [Machine Learning Systems](https://mlsysbook.ai/) | Vijay Janapa Reddi | See edition details below |
+| [Reinforcement Learning: An Introduction](https://www.andrew.cmu.edu/course/10-703/textbook/BartoSutton.pdf) | Richard S. Sutton and Andrew G. Barto | See edition details below |
+| [Artificial Intelligence: Foundations of Computational Agents](https://artint.info/3e/html/ArtInt3e.html) | David L. Poole and Alan K. Mackworth | See edition details below |
+| [Algorithms for Decision Making](https://algorithmsbook.com/) | Mykel J. Kochenderfer, Tim A. Wheeler and Kyle H. Wray | [authors’ download](https://algorithmsbook.com/files/dm.pdf) |
+| [Probabilistic Machine Learning: An Introduction](https://probml.github.io/pml-book/book1.html) | Kevin P. Murphy | [direct download](https://github.com/probml/pml-book/releases/latest/download/book1.pdf) |
+| [Information Theory, Inference, and Learning Algorithms](https://www.inference.org.uk/mackay/itila/book.html) | David J. C. MacKay | [on-screen PDF](https://www.inference.org.uk/itprnn/book.pdf) |
+
+## Editions and licenses
 
 The PDFs, EPUBs, notebooks and HTML pages retain their source contents. The filenames and packaging differ in some cases. The numbered parts belong together. The [manifest](manifest.json) records the checksums of the complete files.
 
@@ -22,7 +51,7 @@ The PDFs, EPUBs, notebooks and HTML pages retain their source contents. The file
 | [Algorithms for Decision Making](https://algorithmsbook.com/) | © 2022 Massachusetts Institute of Technology. [PDF copy](https://digitalvisionconsulting.com/wp-content/uploads/2022/04/Algorithms-for-Decision-Making.pdf). | CC BY-NC-ND per the copyright page |
 | [Probabilistic Machine Learning: An Introduction](https://probml.github.io/pml-book/book1.html) | Kevin P. Murphy, MIT Press, 2022. [Author PDF](https://github.com/probml/pml-book/releases/latest/download/book1.pdf). | CC BY-NC-ND per the copyright page |
 
-The five external titles are linked in the catalog. Their files are outside this repository. External downloads may change independently of this collection.
+External downloads may change independently of this collection.
 
 [sa4]: https://creativecommons.org/licenses/by-nc-sa/4.0/
 [sa3]: https://creativecommons.org/licenses/by-nc-sa/3.0/
