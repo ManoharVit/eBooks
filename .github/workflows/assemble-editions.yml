@@ -1,0 +1,38 @@
+name: Rebuild complete editions from verified repository files
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/assemble-editions.yml']
+permissions:
+  contents: write
+jobs:
+  assemble:
+    if: github.repository == 'ManoharVit/eBooks'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Join split files and check each published checksum
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          files = [{"name":"pro-git.pdf","files":["parts/pro-git.pdf/pro-git.pdf.001","parts/pro-git.pdf/pro-git.pdf.002"],"sha256":"403f4051cdca2c585361d85f6e87d5dd87d8c544fc91dced007711babe81e8ef","bytes":18847129},{"name":"neural-networks-and-deep-learning.pdf","files":["parts/neural-networks-and-deep-learning.pdf/neural-networks-and-deep-learning.pdf.001","parts/neural-networks-and-deep-learning.pdf/neural-networks-and-deep-learning.pdf.002"],"sha256":"a6294361d0a694ec533331b12778058d05d34da60943f0e1b55a1d5b9a4ecb9d","bytes":14102531},{"name":"understanding-deep-learning.pdf","files":["parts/understanding-deep-learning.pdf/understanding-deep-learning.pdf.001","parts/understanding-deep-learning.pdf/understanding-deep-learning.pdf.002"],"sha256":"f8237d393163900fa8e43210e680a3f987b45ccac7750b372e156fae3df0bf32","bytes":22344992},{"name":"nlp-with-python.zip","files":["parts/nlp-with-python.zip/nlp-with-python.zip.001","parts/nlp-with-python.zip/nlp-with-python.zip.002"],"sha256":"5ea84c8accf7f8b40e73f63932bf07ba0273b37505bda400b26095058822602d","bytes":17303561},{"name":"interpretable-machine-learning.zip","files":["parts/interpretable-machine-learning.zip/interpretable-machine-learning.zip.001","parts/interpretable-machine-learning.zip/interpretable-machine-learning.zip.002"],"sha256":"a4c8dd093e03c95436928b00304859db3ca2305e3314ab946975846e27126f82","bytes":22555968},{"name":"reinforcement-learning.pdf","files":["parts/reinforcement-learning.pdf/reinforcement-learning.pdf.001","parts/reinforcement-learning.pdf/reinforcement-learning.pdf.002","parts/reinforcement-learning.pdf/reinforcement-learning.pdf.003","parts/reinforcement-learning.pdf/reinforcement-learning.pdf.004"],"sha256":"f1df4739245b64b2411932d76f3f996e687f674cc51040f84f0fb1ff02fb4e4d","bytes":43634706},{"name":"algorithms-for-decision-making.pdf","files":["parts/algorithms-for-decision-making.pdf/algorithms-for-decision-making.pdf.001","parts/algorithms-for-decision-making.pdf/algorithms-for-decision-making.pdf.002"],"sha256":"4941750da32a67982489a7e5ec154a1b519f926fa4513ceb943b15dc99ecd53a","bytes":12758822},{"name":"probabilistic-machine-learning.pdf","files":["parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.001","parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.002","parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.003","parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.004","parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.005","parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.006","parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.007","parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.008"],"sha256":"89749245bc8065d7575f990815c621a091de3facca1585168fc0369542742dcf","bytes":92323940}]
+          for entry in files:
+              out = Path('books') / entry['name']
+              data = b''.join(Path(part).read_bytes() for part in entry['files'])
+              if hashlib.sha256(data).hexdigest() != entry['sha256']:
+                  raise SystemExit('Checksum mismatch for ' + entry['name'])
+              if out.exists() and out.read_bytes() != data:
+                  raise SystemExit('Different file already exists')
+              out.write_bytes(data)
+              print(out, len(data))
+          PY
+          git add -- books/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Store verified standalone copies of the nine multipart editions"
+          git push origin HEAD:main
