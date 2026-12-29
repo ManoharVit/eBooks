@@ -1,10 +1,30 @@
 # Sources and licenses
 
-This is a noncommercial study collection. Return to the [catalog](README.md) for offline reading instructions. Copyright stays with the respective rights holders. No single license covers this repository. Please keep the original credits, license notices and third-party acknowledgments when sharing a book.
+This is a noncommercial study collection. Return to the [bookshelf](https://manoharvit.github.io/eBooks/) to download the hosted editions. Copyright stays with the respective rights holders. No single license covers this repository. Please keep the original credits, license notices and third-party acknowledgments when sharing a book.
 
-## Credits and reading links
+## Additional PDF editions
 
-Select a title to open its reading page. Five titles are available only through external links because public redistribution rights could not be confirmed.
+These PDFs are unchanged copies. The first two are second editions. Their corresponding notebook sets use the third editions. Repository links below point to project sources or companion code. They may have newer content than the archived PDFs.
+
+| Book and original file | Credits | Edition | License | Project |
+| --- | --- | --- | --- | --- |
+| [Think Python](https://greenteapress.com/thinkpython2/thinkpython2.pdf) | Allen Downey | Second edition, v2.4.1 · 244 pages | [CC BY-NC 3.0][nc3] | [AllenDowney/ThinkPython2](https://github.com/AllenDowney/ThinkPython2) |
+| [Think Stats](https://greenteapress.com/thinkstats2/thinkstats2.pdf) | Allen B. Downey | Second edition, v2.2.1 · 264 pages | [CC BY-NC-SA 4.0][sa4] | [AllenDowney/ThinkStats2](https://github.com/AllenDowney/ThinkStats2) |
+| [Eloquent JavaScript](https://eloquentjavascript.net/Eloquent_JavaScript.pdf) | Marijn Haverbeke | Fourth edition, 2024. Illustration credits are on the copyright page. · 463 pages | [CC BY-NC 3.0][nc3], [MIT][mit] code | [marijnh/Eloquent-JavaScript](https://github.com/marijnh/Eloquent-JavaScript) |
+| [The Linux Command Line](https://sourceforge.net/projects/linuxcommand/files/TLCL/25.12/TLCL-25.12A.pdf/download) | William Shotts | Seventh Internet edition, 25.12A, 2026 · 597 pages | [CC BY-NC-ND 3.0 US][ndus] | [LinuxCommand](https://linuxcommand.org/tlcl.php) |
+| [Think Java](https://greenteapress.com/thinkjava7/thinkjava2.pdf) | Allen B. Downey and Chris Mayfield | Second edition, v7.1.1 · 372 pages | [CC BY-NC-SA 4.0][sa4] | [ChrisMayfield/ThinkJava2](https://github.com/ChrisMayfield/ThinkJava2) |
+| [Think C++](https://greenteapress.com/thinkcpp/thinkCScpp.pdf) | Allen B. Downey | v1.1.2. Classic introductory text. · 191 pages | [CC BY-NC-SA 4.0][sa4] | [AllenDowney/ThinkCPP](https://github.com/AllenDowney/ThinkCPP) |
+| [Discrete Mathematics: An Open Introduction](https://discrete.openmathbooks.org/pdfs/dmoi3-tablet.pdf) | Oscar Levin | Third edition, tablet format · 414 pages | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [oscarlevin/discrete-book](https://github.com/oscarlevin/discrete-book) |
+| [Open Data Structures](https://opendatastructures.org/ods-python.pdf) | Pat Morin | Pseudocode edition 0.1Gβ. Contains text and code from [opendatastructures.org](https://opendatastructures.org/). · 326 pages | [CC BY 2.5 Canada](https://creativecommons.org/licenses/by/2.5/ca/) | [patmorin/ods](https://github.com/patmorin/ods) |
+| [Think OS](https://greenteapress.com/thinkos/thinkos.pdf) | Allen B. Downey | v0.7.4 · 99 pages | [CC BY-NC-SA 4.0][sa4] | [AllenDowney/ThinkOS](https://github.com/AllenDowney/ThinkOS) |
+| [Think Bayes](https://greenteapress.com/thinkbayes/thinkbayes.pdf) | Allen B. Downey | v1.0.9. Examples use older Python syntax. · 210 pages | [CC BY-NC-SA 4.0][sa4] | [AllenDowney/ThinkBayes](https://github.com/AllenDowney/ThinkBayes) |
+| [Think DSP](https://greenteapress.com/thinkdsp/thinkdsp.pdf) | Allen B. Downey | v1.1.6 · 153 pages | [CC BY-NC-SA 4.0][sa4] | [AllenDowney/ThinkDSP](https://github.com/AllenDowney/ThinkDSP) |
+| [Think Complexity](https://greenteapress.com/complexity2/thinkcomplexity2.pdf) | Allen B. Downey | Second edition, v2.6.4 · 236 pages | [CC BY-NC-SA 4.0][sa4] | [AllenDowney/ThinkComplexity2](https://github.com/AllenDowney/ThinkComplexity2) |
+| [Python for Everybody](https://do1.dr-chuck.com/pythonlearn/EN_us/pythonlearn.pdf) | Charles R. Severance | Exploring Data Using Python 3, updated January 2024 · 243 pages | [CC BY-NC-SA 3.0][sa3] | [csev/py4e](https://github.com/csev/py4e) |
+
+## Original reading list
+
+The following table documents the initial 20 titles. Five are reference links only. The computer vision source is an optional Git submodule. The public shelf offers only files in this repository.
 
 | Title | Authors | Access |
 | --- | --- | --- |
@@ -31,7 +51,7 @@ Select a title to open its reading page. Five titles are available only through 
 
 ## Editions and licenses
 
-The PDFs, EPUBs, notebooks and HTML pages retain their source contents. The filenames and packaging differ in some cases. The numbered parts belong together. The [manifest](manifest.json) records the checksums of the complete files.
+The PDFs, EPUBs, notebooks and HTML pages retain their source contents. The filenames and packaging differ in some cases.  The [manifest](https://github.com/ManoharVit/eBooks/blob/main/manifest.json) records the checksums of the complete files.
 
 | Work and source | Edition or packaging | Terms |
 | --- | --- | --- |

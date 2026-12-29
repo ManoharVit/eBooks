@@ -10,8 +10,7 @@
   {
     "name": "pro-git.pdf",
     "files": [
-      "parts/pro-git.pdf/pro-git.pdf.001",
-      "parts/pro-git.pdf/pro-git.pdf.002"
+      "books/pro-git.pdf"
     ],
     "sha256": "403f4051cdca2c585361d85f6e87d5dd87d8c544fc91dced007711babe81e8ef",
     "bytes": 18847129
@@ -35,8 +34,7 @@
   {
     "name": "neural-networks-and-deep-learning.pdf",
     "files": [
-      "parts/neural-networks-and-deep-learning.pdf/neural-networks-and-deep-learning.pdf.001",
-      "parts/neural-networks-and-deep-learning.pdf/neural-networks-and-deep-learning.pdf.002"
+      "books/neural-networks-and-deep-learning.pdf"
     ],
     "sha256": "a6294361d0a694ec533331b12778058d05d34da60943f0e1b55a1d5b9a4ecb9d",
     "bytes": 14102531
@@ -52,8 +50,7 @@
   {
     "name": "understanding-deep-learning.pdf",
     "files": [
-      "parts/understanding-deep-learning.pdf/understanding-deep-learning.pdf.001",
-      "parts/understanding-deep-learning.pdf/understanding-deep-learning.pdf.002"
+      "books/understanding-deep-learning.pdf"
     ],
     "sha256": "f8237d393163900fa8e43210e680a3f987b45ccac7750b372e156fae3df0bf32",
     "bytes": 22344992
@@ -61,8 +58,7 @@
   {
     "name": "nlp-with-python.zip",
     "files": [
-      "parts/nlp-with-python.zip/nlp-with-python.zip.001",
-      "parts/nlp-with-python.zip/nlp-with-python.zip.002"
+      "books/nlp-with-python.zip"
     ],
     "sha256": "5ea84c8accf7f8b40e73f63932bf07ba0273b37505bda400b26095058822602d",
     "bytes": 17303561
@@ -70,8 +66,7 @@
   {
     "name": "interpretable-machine-learning.zip",
     "files": [
-      "parts/interpretable-machine-learning.zip/interpretable-machine-learning.zip.001",
-      "parts/interpretable-machine-learning.zip/interpretable-machine-learning.zip.002"
+      "books/interpretable-machine-learning.zip"
     ],
     "sha256": "a4c8dd093e03c95436928b00304859db3ca2305e3314ab946975846e27126f82",
     "bytes": 22555968
@@ -95,10 +90,7 @@
   {
     "name": "reinforcement-learning.pdf",
     "files": [
-      "parts/reinforcement-learning.pdf/reinforcement-learning.pdf.001",
-      "parts/reinforcement-learning.pdf/reinforcement-learning.pdf.002",
-      "parts/reinforcement-learning.pdf/reinforcement-learning.pdf.003",
-      "parts/reinforcement-learning.pdf/reinforcement-learning.pdf.004"
+      "books/reinforcement-learning.pdf"
     ],
     "sha256": "f1df4739245b64b2411932d76f3f996e687f674cc51040f84f0fb1ff02fb4e4d",
     "bytes": 43634706
@@ -114,8 +106,7 @@
   {
     "name": "algorithms-for-decision-making.pdf",
     "files": [
-      "parts/algorithms-for-decision-making.pdf/algorithms-for-decision-making.pdf.001",
-      "parts/algorithms-for-decision-making.pdf/algorithms-for-decision-making.pdf.002"
+      "books/algorithms-for-decision-making.pdf"
     ],
     "sha256": "4941750da32a67982489a7e5ec154a1b519f926fa4513ceb943b15dc99ecd53a",
     "bytes": 12758822
@@ -123,16 +114,113 @@
   {
     "name": "probabilistic-machine-learning.pdf",
     "files": [
-      "parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.001",
-      "parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.002",
-      "parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.003",
-      "parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.004",
-      "parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.005",
-      "parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.006",
-      "parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.007",
-      "parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.008"
+      "books/probabilistic-machine-learning.pdf"
     ],
     "sha256": "89749245bc8065d7575f990815c621a091de3facca1585168fc0369542742dcf",
     "bytes": 92323940
+  },
+  {
+    "name": "think-python-2.pdf",
+    "files": [
+      "books/think-python-2.pdf"
+    ],
+    "sha256": "6033000bac3f9268ad75ee041bf8e5d9a3bc8a33bb156399cbd014918cb59f94",
+    "bytes": 907689
+  },
+  {
+    "name": "think-stats-2.pdf",
+    "files": [
+      "books/think-stats-2.pdf"
+    ],
+    "sha256": "5dbea9094f3606472087e16dc920ae6b87d680f5cff3f3142e6a58a78d9cf567",
+    "bytes": 2088824
+  },
+  {
+    "name": "eloquent-javascript.pdf",
+    "files": [
+      "books/eloquent-javascript.pdf"
+    ],
+    "sha256": "766bc412d270dc3494667b8f96446dd415b4eaabdebffc33d404421f34deb163",
+    "bytes": 1994526
+  },
+  {
+    "name": "linux-command-line.pdf",
+    "files": [
+      "books/linux-command-line.pdf"
+    ],
+    "sha256": "c6c564db237ea1d5f5758c5a0df5d8c804041ef483585259687d04d9ecf2cd05",
+    "bytes": 6519800
+  },
+  {
+    "name": "think-java.pdf",
+    "files": [
+      "books/think-java.pdf"
+    ],
+    "sha256": "b1fec11a9d39765bb23a73d94452e7c8caf50a165034543eb1efceba1fd8a68e",
+    "bytes": 1957655
+  },
+  {
+    "name": "think-cpp.pdf",
+    "files": [
+      "books/think-cpp.pdf"
+    ],
+    "sha256": "bf03117eb8fa763358d3687954f1a594f95c57ea9f959c29870b6a7c356b8112",
+    "bytes": 832359
+  },
+  {
+    "name": "discrete-math.pdf",
+    "files": [
+      "books/discrete-math.pdf"
+    ],
+    "sha256": "9baf67f2ec90cf5020430bc502aa5aacad1cf482df47b1bb7495c02d3c9bf99e",
+    "bytes": 2011484
+  },
+  {
+    "name": "open-data-structures.pdf",
+    "files": [
+      "books/open-data-structures.pdf"
+    ],
+    "sha256": "2bdd7e8129fff83daf04cd594fce5236d72b1d8b8c72832fde22ea762a7e014f",
+    "bytes": 1457027
+  },
+  {
+    "name": "think-os.pdf",
+    "files": [
+      "books/think-os.pdf"
+    ],
+    "sha256": "a2fc778e3e8bb763d245c9d299e93c88b218cbd891a68b0575e4a5db4b64afc6",
+    "bytes": 368105
+  },
+  {
+    "name": "think-bayes.pdf",
+    "files": [
+      "books/think-bayes.pdf"
+    ],
+    "sha256": "e397a764badb0e3397331b545a0d0277c24e67719e66352ca4b7f4bd36f8d383",
+    "bytes": 2546224
+  },
+  {
+    "name": "think-dsp.pdf",
+    "files": [
+      "books/think-dsp.pdf"
+    ],
+    "sha256": "db7e01991f83f66d8e93aefd53bed4af235b7439e536cd937e657df89e37afec",
+    "bytes": 4276930
+  },
+  {
+    "name": "think-complexity.pdf",
+    "files": [
+      "books/think-complexity.pdf"
+    ],
+    "sha256": "9b361b3856bc47de6fab313dedcbe3e2a74ac3738ed953a42fc5d8df6a65be99",
+    "bytes": 6363424
+  },
+  {
+    "name": "python-for-everybody.pdf",
+    "files": [
+      "books/python-for-everybody.pdf"
+    ],
+    "sha256": "575633ce337c3bbf17eff3f12b58bba9cc1023071d75186dea7856094ff6eec5",
+    "bytes": 2372461
   }
 ]

@@ -1,67 +1,71 @@
 # eBooks
 
-Twenty books on programming, statistics and AI. This repository includes **14 books for offline reading**. Five more are available online, and the computer vision book has a separate download.
+**25 downloadable books** on programming, data science, mathematics and AI. The [books folder](books) holds all 20 PDFs, six ZIP archives and two EPUB volumes. The PDFs open directly. No assembly is needed.
 
-## Python and data
+## Where to start
 
-| Book | Format |
+- **First programming language** · Choose Python for Everybody, Think Python or Think Java. Read the first two chapters and change one example to see what happens.
+- **Web development** · Start with Eloquent JavaScript and use Pro Git to save versions of your work.
+- **Data science** · Start with Think Python, then Think Stats and the Python Data Science Handbook.
+- **Machine learning** · Try The Little Book of Deep Learning before moving to Understanding Deep Learning.
+
+## Download a book
+
+Choose a file below. On GitHub, use **Download raw file** to save it. On the bookshelf, use **Download** to save the same file directly. Difficulty levels are suggestions.
+
+### Beginner
+
+| Book | Files |
 | --- | --- |
-| Think Python | [Notebooks](books/think-python.zip) |
-| Pro Git | [PDF · 2 parts](parts/pro-git.pdf) |
-| Think Stats | [Notebooks](books/think-stats.zip) |
+| Think Python | [PDF (2nd ed.)](books/think-python-2.pdf) · [Notebooks (3rd ed.)](books/think-python.zip) |
+| Pro Git | [PDF](books/pro-git.pdf) |
+| Eloquent JavaScript | [PDF](books/eloquent-javascript.pdf) |
+| The Linux Command Line | [PDF](books/linux-command-line.pdf) |
+| Think Java | [PDF](books/think-java.pdf) |
+| Think C++ | [PDF](books/think-cpp.pdf) |
+| Discrete Mathematics | [PDF](books/discrete-math.pdf) |
+| Python for Everybody | [PDF](books/python-for-everybody.pdf) |
+
+### Intermediate
+
+| Book | Files |
+| --- | --- |
+| Think Stats | [PDF (2nd ed.)](books/think-stats-2.pdf) · [Notebooks (3rd ed.)](books/think-stats.zip) |
 | Python Data Science Handbook | [Notebooks](books/python-data-science-handbook.zip) |
+| Open Data Structures | [PDF](books/open-data-structures.pdf) |
+| Think OS | [PDF](books/think-os.pdf) |
+| Natural Language Processing with Python | [HTML archive](books/nlp-with-python.zip) |
+| Think Bayes | [PDF](books/think-bayes.pdf) |
+| Think DSP | [PDF](books/think-dsp.pdf) |
+| Think Complexity | [PDF](books/think-complexity.pdf) |
+| Neural Networks and Deep Learning | [PDF](books/neural-networks-and-deep-learning.pdf) |
+| The Little Book of Deep Learning | [PDF](books/little-book-of-deep-learning.pdf) |
+| Interpretable Machine Learning | [HTML archive](books/interpretable-machine-learning.zip) |
+| Artificial Intelligence | [HTML archive](books/artificial-intelligence.zip) |
 
-## Machine learning and neural networks
+### Advanced
 
-| Book | Format |
+| Book | Files |
 | --- | --- |
-| Mathematics for Machine Learning | Online only |
-| An Introduction to Statistical Learning | Online only |
-| Neural Networks and Deep Learning | [PDF · 2 parts](parts/neural-networks-and-deep-learning.pdf) |
-| The Little Book of Deep Learning | [Phone PDF](books/little-book-of-deep-learning.pdf) |
-| Understanding Deep Learning | [PDF · 2 parts](parts/understanding-deep-learning.pdf) |
-| Deep Learning | Online only |
-
-## Language, vision and systems
-
-| Book | Format |
-| --- | --- |
-| Natural Language Processing with Python | [HTML archive · 2 parts](parts/nlp-with-python.zip) · open `book/index.html` |
-| Speech and Language Processing | Online only |
-| Foundations of Computer Vision | Separate download · several GB |
-| Interpretable Machine Learning | [HTML archive · 2 parts](parts/interpretable-machine-learning.zip) · open `index.html` inside the extracted folder |
-| Machine Learning Systems | EPUB · [Vol. 1](books/ml-systems-vol-1.epub) and [Vol. 2](books/ml-systems-vol-2.epub) |
-
-## Agents, probability and decision making
-
-| Book | Format |
-| --- | --- |
-| Reinforcement Learning: An Introduction | [PDF · 4 parts](parts/reinforcement-learning.pdf) |
-| Artificial Intelligence: Foundations of Computational Agents | [HTML](books/artificial-intelligence.zip) · open `ArtInt3e.html` |
-| Algorithms for Decision Making | [PDF · 2 parts](parts/algorithms-for-decision-making.pdf) |
-| Probabilistic Machine Learning: An Introduction | [PDF · 8 parts](parts/probabilistic-machine-learning.pdf) |
-| Information Theory, Inference, and Learning Algorithms | Online only |
+| Understanding Deep Learning | [PDF](books/understanding-deep-learning.pdf) |
+| Machine Learning Systems | [EPUB vol. 1](books/ml-systems-vol-1.epub) · [EPUB vol. 2](books/ml-systems-vol-2.epub) |
+| Reinforcement Learning | [PDF](books/reinforcement-learning.pdf) |
+| Algorithms for Decision Making | [PDF](books/algorithms-for-decision-making.pdf) |
+| Probabilistic Machine Learning | [PDF](books/probabilistic-machine-learning.pdf) |
 
 ## Read offline
 
-Choose **Code → Download ZIP** on GitHub and extract the archive. Open a terminal in the extracted folder and run [assemble.py](assemble.py) with Python 3.8 or newer.
+Extract the ZIP archives first. Open the notebooks in Jupyter. For the HTML books, open `book/index.html` for Natural Language Processing with Python, `ArtInt3e.html` for Artificial Intelligence or the extracted folder’s `index.html` for Interpretable Machine Learning. Some exercises and interactive features require additional software or internet access.
 
-```sh
-python3 assemble.py
-```
+To get the entire collection, choose **Code → Download ZIP** and extract it. Optionally run `python3 assemble.py` (Windows `py assemble.py`) to verify SHA-256 checksums against [manifest.json](manifest.json) and copy verified editions to `offline/`.
 
-On Windows, use `py assemble.py`. To assemble one title, use a filename fragment such as `python3 assemble.py pro-git`.
+## Additional reading
 
-The script copies the files in [books](books), joins the numbered files in [parts](parts) and checks each result against [manifest.json](manifest.json). It works offline with no extra packages.
+Six related titles remain outside the downloadable collection. See [SOURCES.md](SOURCES.md) for the optional reading list, credits, original editions and license terms. The computer vision source is a separate Git submodule and is excluded from the shelf.
 
-Open the **offline** folder for the finished files. Extract each ZIP before opening its HTML pages or Jupyter notebooks. Some examples, datasets and interactive features require internet access or additional software. The two EPUB volumes count as one title.
+## Adding a book
 
-### Computer vision
-
-To download the Quarto files and figures, run this command from a Git clone of the repository with several gigabytes of free space.
-
-```sh
-git submodule update --init --depth 1 visionbook
-```
-
-[Credits, reading links and licenses](SOURCES.md)
+1. Check that the edition permits redistribution. Keep its credits and license intact. Record the original URL, edition and terms in `SOURCES.md`.
+2. Place the complete file in `books/`. Record its size and SHA-256 in `manifest.json`.
+3. Add the title, level, file name, size and cover to `index.html`. Use a new stable ID to preserve saved books. Update the catalog here.
+4. Publish the same site and book files to `gh-pages`. Verify each public download against its checksum.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Browse 20 books on computing, statistics, and artificial intelligence. Read online or download available editions.">
+<meta name="description" content="Browse 25 free downloads for learning programming, statistics and AI. Choose a level, browse the collection and open PDFs directly.">
 <title>The Bookshelf · eBooks</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23bc4725'/%3E%3Cpath stroke='white' stroke-width='4' d='M7 7v18M14 7v18M20 7l5 18'/%3E%3C/svg%3E">
 <style>
@@ -92,6 +92,15 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:820px){#shelf{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:34px 0}.hero p{max-width:350px}.sketch{width:215px}.tools{flex-wrap:wrap}.search{flex:0 0 100%;max-width:none}.search input{font-size:16px}kbd{display:none}.filter select{width:auto;max-width:165px}.details{gap:24px;padding:42px 28px 30px}}
 @media(max-width:600px){.wrap{width:90%}nav{height:64px;gap:6px}.logo{font-size:24px;gap:6px}.logo svg{width:25px}.row{gap:8px}.row .action{font-size:13px;gap:5px;min-width:32px}.divider{margin:0 3px}.githubLabel,.sketch,.results{display:none}.hero{padding:29px 0 24px}.hero h1{font-size:clamp(37px,11vw,55px)}.hero p{font-size:15px;margin-top:9px;max-width:325px}.tools{gap:8px;padding-bottom:18px}.filter{flex:1;min-width:0}.filter select{width:100%;min-width:0;padding:0 23px 0 9px;font-size:13px}.filter .icon{right:7px;width:14px}.switch button{width:30px}.switch .icon{width:16px}.switch,.filter{height:41px}#shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 22px;padding:24px 1px 44px}.meta{margin-top:6px;gap:5px;font-size:12px;padding-right:22px}.mark{right:-11px}.list article,.list .tile{gap:12px}.list .listTitle{font-size:19px}.list .cover{width:48px}.list .meta{display:none}.details{display:flex;flex-direction:column;padding:30px 22px 23px;gap:22px}.details .cover{width:120px}.details h2{font-size:27px}.details p{font-size:14px;margin:12px 0}.actions{margin-top:14px}.topic{margin:0 0 5px}footer{font-size:12px}.actions a,.actions button{min-height:44px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.meta{font-size:12.5px;gap:6px}.dot{height:3px;width:3px;border-radius:50%;background:var(--sub)}
+.filter{min-width:0}.filter select{max-width:170px}.search{min-width:150px}
+.actions a{min-height:44px}.actions .primary:hover{background:var(--red);color:var(--paper);border-color:var(--red)}
+.task{font-size:12.5px;color:var(--sub);margin-top:15px}
+@media(max-width:975px){.tools{display:grid;grid-template-columns:1fr 1fr 1fr auto auto}.search{grid-column:1/6;max-width:none}.filter select{width:100%;max-width:none}}
+@media(max-width:675px){.tools{grid-template-columns:1fr 1fr 1fr}.tools .search{grid-column:1/4;grid-row:1;margin-right:82px}.switch{grid-column:3;grid-row:1;justify-self:end;height:46px}.switch button{width:30px}.filter{grid-row:2}.results{position:absolute;clip-path:inset(100%);display:block}.meta{font-size:11.5px;gap:5px;padding-right:21px}.meta .icon{display:none}}
+@media(max-width:380px){.meta{font-size:10.5px;gap:3px}.filter select{padding-left:6px;font-size:12px}.filter .icon{right:5px}}
+@media(max-width:600px){.hero p{max-width:none;font-size:14px}.filter select{font-size:12px}.meta{flex-wrap:wrap;row-gap:1px}.tools{grid-template-columns:1fr 1fr 1fr}}
+@media(min-width:976px) and (max-width:1100px){.filter select{max-width:148px}.tools{gap:7px}}
 </style>
 </head>
 <body>
@@ -102,12 +111,13 @@ body:has(dialog[open]){overflow:hidden}
 <a class="action" href="https://github.com/ManoharVit/eBooks" aria-label="GitHub repository" target="_blank" rel="noopener"><span data-icon="github"></span><span class="githubLabel">GitHub</span></a></div>
 </nav></header>
 <main class="wrap">
-<section class="hero"><div><h1>The Bookshelf<span>.</span></h1><p>20 books on programming, data science, and AI.</p></div>
+<section class="hero"><div><h1>The Bookshelf<span>.</span></h1><p>25 free books on programming, data science, and AI.</p></div>
 <svg class="sketch" viewBox="0 0 320 150" aria-hidden="true" id="sketch"></svg>
 </section>
 <section class="tools" aria-label="Find books">
-<label class="search"><span data-icon="search"></span><input id="query" type="search" placeholder="Search books..." aria-label="Search books"><kbd>/</kbd></label>
+<label class="search"><span data-icon="search"></span><input id="query" type="search" autocomplete="off" placeholder="Search books..." aria-label="Search books"><kbd>/</kbd></label>
 <label class="filter"><select id="topic" aria-label="Topic"><option value="">All topics</option></select><span data-icon="down"></span></label>
+<label class="filter"><select id="level" aria-label="Reading level"><option value="">All levels</option></select><span data-icon="down"></span></label>
 <label class="filter"><select id="format" aria-label="Format"><option value="">All formats</option></select><span data-icon="down"></span></label>
 <span class="results" aria-live="polite"></span>
 <div class="switch" role="group" aria-label="View"><button id="grid" aria-label="Grid view" aria-pressed="true" data-icon="grid"></button><button id="list" aria-label="List view" aria-pressed="false" data-icon="list"></button></div>
@@ -116,7 +126,7 @@ body:has(dialog[open]){overflow:hidden}
 <div class="empty" hidden><h2></h2><p></p><button>Show all books</button></div>
 <noscript>Enable JavaScript to browse or open <a href="https://github.com/ManoharVit/eBooks">the repository catalog</a>.</noscript>
 </main>
-<footer class="wrap"><span>eBooks · 20 titles</span><a href="https://github.com/ManoharVit/eBooks/blob/main/SOURCES.md">Credits &amp; licenses</a></footer>
+<footer class="wrap"><span>eBooks · 25 titles</span><a href="https://github.com/ManoharVit/eBooks/blob/main/SOURCES.md">Credits &amp; licenses</a></footer>
 <dialog aria-labelledby="booktitle"><button class="action close" aria-label="Close details" data-icon="close"></button><div class="details"><div id="art"></div><div><div class="topic"></div><h2 id="booktitle"></h2><p id="summary"></p><div class="actions"></div><p id="status" role="status"></p></div></div></dialog>
 <script>
 'use strict';
@@ -164,34 +174,130 @@ ${times(16,i=>'<path stroke-width=".65" d="M'+(18+i*1.3)+' '+(20+i%3)+'q1 21 '+(
 <path d="M228 89q23-56 54-71M251 49l-3-21m15 9 23-5m-46 40 41-20m-48 31 3-37M252 65l17-21"/>
 ${[[237,63,-21],[249,42,-5],[265,35,34],[276,34,72],[260,61,50],[276,55,79],[244,67,2],[271,27,60],[236,79,66],[255,57,32]].map(([x,y,r],i)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0Q-10-13 1-25Q9-11 0 0" fill="currentColor"/><path d="M0-1L1-20" stroke="var(--bg)" stroke-width=".65"/></g>`).join('')}
 <path d="M56 34v15m-6-8h12M212 19v12m-5-6h10M20 102v8m-4-4h8" stroke="var(--red)"/></g>`;
-const topics=['Programming','Data science','Mathematics','Machine learning','Deep learning','Language','Computer vision','AI systems','Decision making'];
-const formats=['Notebooks','PDF','Online','HTML','EPUB'];
-const manifest=[{"name":"think-python.zip","files":["books/think-python.zip"],"sha256":"14a573936a0bc85f4c8c4803c7e6eb9fa7479accc0d9f80ba1dc4ada76406607","bytes":584398},{"name":"pro-git.pdf","files":["parts/pro-git.pdf/pro-git.pdf.001","parts/pro-git.pdf/pro-git.pdf.002"],"sha256":"403f4051cdca2c585361d85f6e87d5dd87d8c544fc91dced007711babe81e8ef","bytes":18847129},{"name":"think-stats.zip","files":["books/think-stats.zip"],"sha256":"373ebb6e0a7459b6e9a7d6d971b20076a75c2c0316d322c685a79e852d7110e9","bytes":229652},{"name":"python-data-science-handbook.zip","files":["books/python-data-science-handbook.zip"],"sha256":"e8e5e452fd87264f9a690f582c31b58bc5a5c2cddeca29fa7c6b25dd3574a1d2","bytes":11175717},{"name":"neural-networks-and-deep-learning.pdf","files":["parts/neural-networks-and-deep-learning.pdf/neural-networks-and-deep-learning.pdf.001","parts/neural-networks-and-deep-learning.pdf/neural-networks-and-deep-learning.pdf.002"],"sha256":"a6294361d0a694ec533331b12778058d05d34da60943f0e1b55a1d5b9a4ecb9d","bytes":14102531},{"name":"little-book-of-deep-learning.pdf","files":["books/little-book-of-deep-learning.pdf"],"sha256":"a5dcbff3eb090dc55bd05d969f610c97a63983d6c07bd736c06d24132019e5e6","bytes":4747258},{"name":"understanding-deep-learning.pdf","files":["parts/understanding-deep-learning.pdf/understanding-deep-learning.pdf.001","parts/understanding-deep-learning.pdf/understanding-deep-learning.pdf.002"],"sha256":"f8237d393163900fa8e43210e680a3f987b45ccac7750b372e156fae3df0bf32","bytes":22344992},{"name":"nlp-with-python.zip","files":["parts/nlp-with-python.zip/nlp-with-python.zip.001","parts/nlp-with-python.zip/nlp-with-python.zip.002"],"sha256":"5ea84c8accf7f8b40e73f63932bf07ba0273b37505bda400b26095058822602d","bytes":17303561},{"name":"interpretable-machine-learning.zip","files":["parts/interpretable-machine-learning.zip/interpretable-machine-learning.zip.001","parts/interpretable-machine-learning.zip/interpretable-machine-learning.zip.002"],"sha256":"a4c8dd093e03c95436928b00304859db3ca2305e3314ab946975846e27126f82","bytes":22555968},{"name":"ml-systems-vol-1.epub","files":["books/ml-systems-vol-1.epub"],"sha256":"bfe66a7541f787dc35fec47c680eccec68aed991c241e6ce77b9f605eb14ecc1","bytes":11901124},{"name":"ml-systems-vol-2.epub","files":["books/ml-systems-vol-2.epub"],"sha256":"cc5e1183c6e55564636b2ba8e88fc1dc5cf73c0cfaf91ed28c7ce58cbda2ede7","bytes":10569578},{"name":"reinforcement-learning.pdf","files":["parts/reinforcement-learning.pdf/reinforcement-learning.pdf.001","parts/reinforcement-learning.pdf/reinforcement-learning.pdf.002","parts/reinforcement-learning.pdf/reinforcement-learning.pdf.003","parts/reinforcement-learning.pdf/reinforcement-learning.pdf.004"],"sha256":"f1df4739245b64b2411932d76f3f996e687f674cc51040f84f0fb1ff02fb4e4d","bytes":43634706},{"name":"artificial-intelligence.zip","files":["books/artificial-intelligence.zip"],"sha256":"f47fb38df380d33d7ebca746298b33c206630de9bbcadb6a2d677a5aa78d4b7d","bytes":9299348},{"name":"algorithms-for-decision-making.pdf","files":["parts/algorithms-for-decision-making.pdf/algorithms-for-decision-making.pdf.001","parts/algorithms-for-decision-making.pdf/algorithms-for-decision-making.pdf.002"],"sha256":"4941750da32a67982489a7e5ec154a1b519f926fa4513ceb943b15dc99ecd53a","bytes":12758822},{"name":"probabilistic-machine-learning.pdf","files":["parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.001","parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.002","parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.003","parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.004","parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.005","parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.006","parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.007","parts/probabilistic-machine-learning.pdf/probabilistic-machine-learning.pdf.008"],"sha256":"89749245bc8065d7575f990815c621a091de3facca1585168fc0369542742dcf","bytes":92323940}];
-// Cover lines, topic, format, file index, palette, type size, short description.
-const data=[
-['Think|Python',0,0,0,'104e49 fff4da f4b651',41,'Learn Python by working through functions, recursion, data structures and small programs. Start with the first Jupyter notebook.'],
-['Pro Git',0,1,1,'dc4a23 fff6df 2c231f',43,'Follow a change from your working directory to a commit, then use branches, merges and remotes to collaborate.'],
-['Think|Stats',1,0,2,'edb745 24231d fff6df',42,'Use Python to explore distributions, compare samples and test hypotheses with real datasets.'],
-['Python Data|Science|Handbook',1,0,3,'233f78 fff4df 8dc3e3',29,'Work through examples of array operations, data cleaning, visualization and model fitting in Jupyter notebooks.'],
-['Mathematics|for Machine|Learning',2,2,-1,'64394a fff1d9 f6bd89',28,'Connect linear algebra, calculus, probability and optimization to the models that use them.'],
-['An Introduction|to Statistical|Learning',3,2,-1,'abd1cf 173b40 205d67',24,'Study regression, classification, resampling and model selection through practical examples.'],
-['Neural Networks|and Deep|Learning',4,1,4,'2b3137 f8ead2 f9a668',24,'Build a network to recognize handwritten digits and trace the calculations behind backpropagation. The PDF is a static capture.'],
-['The Little Book|of Deep|Learning',4,1,5,'efe1c5 24241d c45531',26,'A compact, phone-friendly overview of neural networks, training, architectures and generative models.'],
-['Understanding|Deep Learning',4,1,6,'a7372a f9eddb f7c589',26,'Explore how deep networks learn, why training can fail and how modern generative models work.'],
-['Deep|Learning',4,2,-1,'2a6548 fff2cf bfd870',37,'Move from the mathematical foundations of deep learning to optimization, sequence modeling and research topics.'],
-['Natural Language|Processing with|Python',5,3,7,'b3bf68 212e25 f9f1cf',23,'Analyze text with Python and NLTK, from tokenization and tagging to parsing. After extraction, open book/index.html.'],
-['Speech and|Language|Processing',5,2,-1,'194d69 f6efdd 8ad4e7',31,'Explore speech recognition, language modeling and the methods behind conversational systems.'],
-['Foundations of|Computer Vision',6,2,-1,'f1d0a2 333136 b1442b',24,'Study image formation, filtering, geometry and recognition. The online edition includes illustrations. The separate source download is several gigabytes.'],
-['Interpretable|Machine|Learning',3,3,8,'643743 ffeacb ebaaa1',27,'Compare methods for explaining predictions, from interpretable models to feature importance and local explanations. Extract the archive and open index.html.'],
-['Machine|Learning|Systems',7,4,9,'264d45 f8f4db e9b858',33,'Follow the path from a model to a deployed system. Volume one introduces the engineering foundations. Volume two covers scaling.'],
-['Reinforcement|Learning',8,1,11,'d47434 251f19 ffe1ae',26,'Study how agents learn from rewards through bandits, value functions, temporal differences and policy gradients.'],
-['Artificial|Intelligence',7,3,12,'343764 fff0d2 afacde',31,'Explore computational agents, search, reasoning and planning. Open ArtInt3e.html after extraction.'],
-['Algorithms for|Decision Making',8,1,13,'e5d7b2 252e33 b14524',24,'Work through algorithms for choosing actions under uncertainty, from single decisions to multiagent problems.'],
-['Probabilistic|Machine|Learning',3,1,14,'1c5d71 f8efd8 e6b06e',28,'Approach prediction and inference through probability, from linear models to neural networks.'],
-['Information Theory,|Inference, and|Learning Algorithms',2,2,-1,'a63821 fff3de ffca71',19,'Connect entropy, data compression and error correction with inference and learning. The online edition is for on-screen reading.']
+const topics=['Programming','Data science','Mathematics','Machine learning','Deep learning','Language','Systems','AI systems','Decision making','Algorithms','Signal processing'];
+const levels=['Beginner','Intermediate','Advanced'];
+const formats=['PDF','Notebooks','HTML','EPUB'];
+const files={
+  "think-python.zip": {
+    "bytes": 584398
+  },
+  "pro-git.pdf": {
+    "bytes": 18847129
+  },
+  "think-stats.zip": {
+    "bytes": 229652
+  },
+  "python-data-science-handbook.zip": {
+    "bytes": 11175717
+  },
+  "neural-networks-and-deep-learning.pdf": {
+    "bytes": 14102531
+  },
+  "little-book-of-deep-learning.pdf": {
+    "bytes": 4747258
+  },
+  "understanding-deep-learning.pdf": {
+    "bytes": 22344992
+  },
+  "nlp-with-python.zip": {
+    "bytes": 17303561
+  },
+  "interpretable-machine-learning.zip": {
+    "bytes": 22555968
+  },
+  "ml-systems-vol-1.epub": {
+    "bytes": 11901124
+  },
+  "ml-systems-vol-2.epub": {
+    "bytes": 10569578
+  },
+  "reinforcement-learning.pdf": {
+    "bytes": 43634706
+  },
+  "artificial-intelligence.zip": {
+    "bytes": 9299348
+  },
+  "algorithms-for-decision-making.pdf": {
+    "bytes": 12758822
+  },
+  "probabilistic-machine-learning.pdf": {
+    "bytes": 92323940
+  },
+  "think-python-2.pdf": {
+    "bytes": 907689
+  },
+  "think-stats-2.pdf": {
+    "bytes": 2088824
+  },
+  "eloquent-javascript.pdf": {
+    "bytes": 1994526
+  },
+  "linux-command-line.pdf": {
+    "bytes": 6519800
+  },
+  "think-java.pdf": {
+    "bytes": 1957655
+  },
+  "think-cpp.pdf": {
+    "bytes": 832359
+  },
+  "discrete-math.pdf": {
+    "bytes": 2011484
+  },
+  "open-data-structures.pdf": {
+    "bytes": 1457027
+  },
+  "think-os.pdf": {
+    "bytes": 368105
+  },
+  "think-bayes.pdf": {
+    "bytes": 2546224
+  },
+  "think-dsp.pdf": {
+    "bytes": 4276930
+  },
+  "think-complexity.pdf": {
+    "bytes": 6363424
+  },
+  "python-for-everybody.pdf": {
+    "bytes": 2372461
+  }
+};
+const catalog=[
+  {"i": 0, "number": 1, "lines": "Think|Python", "topic": 0, "level": "Beginner", "files": ["think-python-2.pdf", "think-python.zip"], "palette": "104e49 fff4da f4b651", "size": 41, "description": "Learn Python through small programs, functions, recursion and data structures. Start with the first two chapters. The PDF is the second edition and the notebooks are the third."},
+  {"i": 1, "number": 2, "lines": "Pro Git", "topic": 0, "level": "Beginner", "files": ["pro-git.pdf"], "palette": "dc4a23 fff6df 2c231f", "size": 43, "description": "Follow a change from your working directory to a commit, then use branches, merges and remotes to collaborate."},
+  {"i": 2, "number": 3, "lines": "Think|Stats", "topic": 1, "level": "Intermediate", "files": ["think-stats-2.pdf", "think-stats.zip"], "palette": "edb745 24231d fff6df", "size": 42, "description": "Explore distributions and compare samples with Python. The PDF is the second edition and the notebooks are the third. Start with the chapter on exploratory analysis."},
+  {"i": 3, "number": 4, "lines": "Python Data|Science|Handbook", "topic": 1, "level": "Intermediate", "files": ["python-data-science-handbook.zip"], "palette": "233f78 fff4df 8dc3e3", "size": 29, "description": "Work through examples of array operations, data cleaning, visualization and model fitting in Jupyter notebooks."},
+  {"i": 20, "number": 5, "lines": "Eloquent|JavaScript", "topic": 0, "level": "Beginner", "files": ["eloquent-javascript.pdf"], "palette": "6c394c ffeec9 f3b765", "size": 34, "description": "Learn JavaScript from small expressions to interactive web pages. Start by writing a loop that prints a triangle."},
+  {"i": 21, "number": 6, "lines": "The Linux|Command|Line", "topic": 6, "level": "Beginner", "files": ["linux-command-line.pdf"], "palette": "2b3436 f9efd2 96d1b3", "size": 32, "description": "Learn to navigate folders, find text and connect shell commands. Start in a practice folder and try pwd and ls."},
+  {"i": 22, "number": 7, "lines": "Think|Java", "topic": 0, "level": "Beginner", "files": ["think-java.pdf"], "palette": "932e27 fbf2d7 ffa95a", "size": 42, "description": "Build your first Java programs with variables, loops, methods and classes. Try making a temperature converter."},
+  {"i": 23, "number": 8, "lines": "Think|C++", "topic": 0, "level": "Beginner", "files": ["think-cpp.pdf"], "palette": "225175 f7e8c7 82c1dc", "size": 42, "description": "An introduction to C++ through short problems. Practice functions, strings and vectors. The examples use classic C++ syntax."},
+  {"i": 24, "number": 9, "lines": "Discrete|Mathematics", "topic": 2, "level": "Beginner", "files": ["discrete-math.pdf"], "palette": "bed1b8 153a35 97512c", "size": 28, "description": "Explore counting, sequences, logic and graphs. Try drawing every possible route across a small grid."},
+  {"i": 30, "number": 10, "lines": "Python for|Everybody", "topic": 0, "level": "Beginner", "files": ["python-for-everybody.pdf"], "palette": "275e76 fff8da f7bd58", "size": 32, "description": "Start here if you have never coded. Learn to turn a text file into useful information, one step at a time. Try counting how often each word appears."},
+  {"i": 25, "number": 11, "lines": "Open Data|Structures", "topic": 9, "level": "Intermediate", "files": ["open-data-structures.pdf"], "palette": "3d345c f8edda f4a993", "size": 32, "description": "Compare arrays, trees, hash tables and graphs in pseudocode. Start by tracing how a queue handles three insertions and a removal."},
+  {"i": 26, "number": 12, "lines": "Think|OS", "topic": 6, "level": "Intermediate", "files": ["think-os.pdf"], "palette": "e5ac5d 262825 94462d", "size": 42, "description": "Look inside a running program to understand processes, memory and files. Some experience reading C code helps."},
+  {"i": 10, "number": 13, "lines": "Natural Language|Processing with|Python", "topic": 5, "level": "Intermediate", "files": ["nlp-with-python.zip"], "palette": "b3bf68 212e25 f9f1cf", "size": 23, "description": "Analyze text with Python and NLTK, from tokenization and tagging to parsing. After extraction, open book/index.html."},
+  {"i": 27, "number": 14, "lines": "Think|Bayes", "topic": 1, "level": "Intermediate", "files": ["think-bayes.pdf"], "palette": "1c534e fff3e2 e1bd69", "size": 41, "description": "Use a few lines of Python to update probabilities as evidence arrives. This edition uses older Python syntax."},
+  {"i": 28, "number": 15, "lines": "Think|DSP", "topic": 10, "level": "Intermediate", "files": ["think-dsp.pdf"], "palette": "c24425 fff1db 302722", "size": 41, "description": "Turn sounds into data and study waves, filters and Fourier transforms with Python. Start by comparing two tones."},
+  {"i": 29, "number": 16, "lines": "Think|Complexity", "topic": 1, "level": "Intermediate", "files": ["think-complexity.pdf"], "palette": "233d6a fff2d9 f1aa67", "size": 31, "description": "Explore how simple rules produce surprising patterns in networks, simulations and cellular automata. Try changing one rule at a time."},
+  {"i": 6, "number": 17, "lines": "Neural Networks|and Deep|Learning", "topic": 4, "level": "Intermediate", "files": ["neural-networks-and-deep-learning.pdf"], "palette": "2b3137 f8ead2 f9a668", "size": 24, "description": "Build a network to recognize handwritten digits and trace the calculations behind backpropagation. The PDF is a static capture."},
+  {"i": 7, "number": 18, "lines": "The Little Book|of Deep|Learning", "topic": 4, "level": "Intermediate", "files": ["little-book-of-deep-learning.pdf"], "palette": "efe1c5 24241d c45531", "size": 26, "description": "A compact, phone-friendly overview of neural networks, training, architectures and generative models."},
+  {"i": 8, "number": 19, "lines": "Understanding|Deep Learning", "topic": 4, "level": "Advanced", "files": ["understanding-deep-learning.pdf"], "palette": "a7372a f9eddb f7c589", "size": 26, "description": "Explore how deep networks learn, why training can fail and how modern generative models work."},
+  {"i": 13, "number": 20, "lines": "Interpretable|Machine|Learning", "topic": 3, "level": "Intermediate", "files": ["interpretable-machine-learning.zip"], "palette": "643743 ffeacb ebaaa1", "size": 27, "description": "Compare methods for explaining predictions, from interpretable models to feature importance and local explanations. Extract the archive and open index.html."},
+  {"i": 14, "number": 21, "lines": "Machine|Learning|Systems", "topic": 7, "level": "Advanced", "files": ["ml-systems-vol-1.epub", "ml-systems-vol-2.epub"], "palette": "264d45 f8f4db e9b858", "size": 33, "description": "Follow the path from a model to a deployed system. Volume one introduces the engineering foundations. Volume two covers scaling."},
+  {"i": 15, "number": 22, "lines": "Reinforcement|Learning", "topic": 8, "level": "Advanced", "files": ["reinforcement-learning.pdf"], "palette": "d47434 251f19 ffe1ae", "size": 26, "description": "Study how agents learn from rewards through bandits, value functions, temporal differences and policy gradients."},
+  {"i": 16, "number": 23, "lines": "Artificial|Intelligence", "topic": 7, "level": "Intermediate", "files": ["artificial-intelligence.zip"], "palette": "343764 fff0d2 afacde", "size": 31, "description": "Explore computational agents, search, reasoning and planning. Open ArtInt3e.html after extraction."},
+  {"i": 17, "number": 24, "lines": "Algorithms for|Decision Making", "topic": 8, "level": "Advanced", "files": ["algorithms-for-decision-making.pdf"], "palette": "e5d7b2 252e33 b14524", "size": 24, "description": "Work through algorithms for choosing actions under uncertainty, from single decisions to multiagent problems."},
+  {"i": 18, "number": 25, "lines": "Probabilistic|Machine|Learning", "topic": 3, "level": "Advanced", "files": ["probabilistic-machine-learning.pdf"], "palette": "1c5d71 f8efd8 e6b06e", "size": 28, "description": "Approach prediction and inference through probability, from linear models to neural networks."}
 ];
-const full={15:'Reinforcement Learning: An Introduction',16:'Artificial Intelligence: Foundations of Computational Agents',18:'Probabilistic Machine Learning: An Introduction'};
-const books=data.map(([lines,t,f,file,pal,size,description],i)=>({i,lines:lines.split('|'),title:full[i]||lines.replaceAll('|',' '),topic:topics[t],format:formats[f],file,pal:pal.split(' ').map(x=>'#'+x),size,description}));
+const full={15:'Reinforcement Learning: An Introduction',16:'Artificial Intelligence: Foundations of Computational Agents',18:'Probabilistic Machine Learning: An Introduction',24:'Discrete Mathematics: An Open Introduction'};
+function formatOf(name){
+ if(name.endsWith('.pdf'))return 'PDF';
+ if(name.endsWith('.epub'))return 'EPUB';
+ return name.includes('python-data-science')||name.startsWith('think-')?'Notebooks':'HTML';
+}
+const books=catalog.map(b=>({...b,title:full[b.i]||b.lines.replaceAll('|',' '),lines:b.lines.split('|'),topic:topics[b.topic],
+  format:formatOf(b.files[0]),pal:b.palette.split(' ').map(c=>'#'+c)}));
 function drawing(n,c,a,b){
  const circle=(x,y,r,col)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`;
  const path=(d,col,w=1)=>`<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none"/>`;
@@ -200,6 +306,17 @@ function drawing(n,c,a,b){
  const cube=(x,y,r)=>`<g transform="translate(${x} ${y}) scale(${r})" stroke="${b}" stroke-width=".9"><path fill="${a}" d="M0-20 35 0 0 20-35 0Z"/><path fill="${c}" d="M-35 0 0 20V60L-35 40Z"/><path fill="${a}" fill-opacity=".38" d="M0 20 35 0V40L0 60Z"/></g>`;
  const net=()=>times(3,k=>times(4+k%2,j=>times(5-k%2,i=>path(`M${44+k*45} ${154+j*26-13*(k%2)}L${89+k*45} ${154+i*26-13*((k+1)%2)}`,c,.55))))+times(4,k=>times(4+k%2,j=>circle(44+k*45,154+j*26-13*(k%2),4.3,a)));
  switch(n){
+ case 30:return times(14,j=>path('M18 '+(130+10*j)+'h'+(44+(j*17)%105),j%3?a:c,3))+circle(161,215,23,a)+path('M151 206l11 9-11 9',b,3);
+ case 20:return times(15,i=>path('M'+(48+i*6)+' 126l-36 60 36 60',i%3?c:a,1.7))+path('M148 126l36 60-36 60',a,8);
+ case 21:return path('M30 174l34 28-34 28M81 230h70',a,9)+times(4,i=>path('M30 '+(246+i*6)+'h'+(144-17*i),c,1.5));
+ case 22:return times(16,i=>orbit(110,219+i*2,68-i*2.1,17,0,c))+times(4,i=>path('M'+(73+24*i)+' 206q30-15 0-38t0-41',a,2));
+ case 23:return times(4,i=>cube(61+32*i,164+(i%2)*50,.83));
+ case 24:return times(12,i=>{let u=i*Math.PI/6,x=110+73*Math.cos(u),y=197+73*Math.sin(u);return times(i,j=>path('M'+x+' '+y+'L'+(110+73*Math.cos(j*Math.PI/6))+' '+(197+73*Math.sin(j*Math.PI/6)),c,.55))+circle(x,y,4,a)});
+ case 25:return times(5,i=>path('M29 '+(133+26*i)+'h159v20H29Z',c,1.4)+circle(42,143+26*i,5,a)+path('M63 '+(143+26*i)+'h'+(15+i*24),a,4));
+ case 26:return times(8,i=>times(7,j=>'<rect x="'+(29+i*20)+'" y="'+(125+j*20)+'" width="15" height="15" fill="'+((i+j*3)%4?a:c)+'" opacity="'+(.2+.1*((i+3*j)%8))+'"/>'));
+ case 27:return times(3,j=>times(40,i=>{let h=4+(120-j*19)*Math.exp(-(((i-11-j*8)/(6+j))**2));return path('M'+(20+i*4.6)+' 258v-'+h,j===1?a:c,1.2)}));
+ case 28:return times(12,j=>path('M14 '+(140+10*j)+times(6,i=>'q8 '+(13*Math.sin(i+1)+j*1.5)+' 16 0t16 0'),j%4?c:a,1.5));
+ case 29:return times(23,i=>times(17,j=>((i^(j*2))%5===0||((i+j)&j)===0)?circle(24+i*8,142+j*8,3,i%3?a:c):''));
  case 0:return circle(143,157,30,a)+wave(209,0);
  case 1:return path('M49 314V115Q49 91 25 91H-5 M49 191C49 147 106 172 106 126V96M49 251C49 199 166 230 166 167V134',a,5)+path('M106 127C106 169 166 152 166 193V304',c,5)+[[49,132],[49,190],[49,250],[106,96],[166,135],[166,222],[166,276]].map(([x,y],i)=>circle(x,y,11,i>4?c:a)+circle(x,y,5,b)).join('');
  case 2:return times(39,i=>{let x=14+i*5,h=7+104*Math.exp(-(((i-20)/9)**2));return path('M'+x+' 253v-'+h,c,2.5)})+path('M9 243C75 243 73 134 114 134S150 243 215 243',a,2.2)+path('M15 258H205',c);
@@ -226,14 +343,14 @@ function cover(book){
  const {i,lines,pal:[b,c,a],size}=book;
  const y0=52;
  return `<span class="cover" aria-hidden="true" style="--cover:${b};--text:${c}"><svg viewBox="0 0 210 295" fill="currentColor">
- <text x="22" y="23" font-family="Arial,sans-serif" font-size="7" letter-spacing="1.5">VOL. ${num(i+1)}</text>
+ <text x="22" y="23" font-family="Arial,sans-serif" font-size="7" letter-spacing="1.5">VOL. ${num(book.number)}</text>
  <path d="M179 15v9m4-10v10m4-9 3 9" stroke="currentColor" stroke-width="2.25"/>
  <g font-family="Georgia,Times New Roman,serif" font-size="${size}" letter-spacing="-.045em">${lines.map((line,j)=>`<text x="20" y="${y0+(size-21)*.72+j*size*.97}">${line}</text>`).join('')}</g>
  <g>${drawing(i,c,a,b)}</g></svg></span>`;
 }
 const pref=(key,defaultValue)=>{try{return localStorage.getItem('ebooks.'+key)||defaultValue}catch{return defaultValue}};
 function save(key,value){try{localStorage.setItem('ebooks.'+key,value)}catch{}}
-const saved=new Set(pref('saved','').split(',').filter(Boolean).map(Number));
+const saved=new Set(pref('saved','').split(',').filter(Boolean).map(Number).filter(id=>books.some(b=>b.i===id)));
 let savedOnly=false;
 function setTheme(theme){
  document.documentElement.dataset.theme=theme;
@@ -252,7 +369,7 @@ setView(pref('view','grid'));
 for(const id of ['grid','list'])$('#'+id).onclick=()=>setView(id);
 function update(){
  const q=$('#query').value.trim().toLowerCase(),t=$('#topic').value,f=$('#format').value;
- const visible=books.filter(b=>(!savedOnly||saved.has(b.i))&&(!t||b.topic===t)&&(!f||b.format===f)&&(b.title+' '+b.topic+' '+b.description+' '+b.format).toLowerCase().includes(q));
+ const visible=books.filter(b=>(!savedOnly||saved.has(b.i))&&(!t||b.topic===t)&&(!f||b.files.some(n=>formatOf(n)===f))&&(!$('#level').value||b.level===$('#level').value)&&(b.title+' '+b.topic+' '+b.description+' '+b.format).toLowerCase().includes(q));
  $('.count').textContent=saved.size;
  $('#saved').setAttribute('aria-pressed',String(savedOnly));
  $('.results').textContent=visible.length+(visible.length===1?' book':' books');
@@ -264,15 +381,17 @@ function update(){
  for(const book of books){
   const el=$('#b'+book.i),mark=el.querySelector('.mark');
   el.hidden=!visible.includes(book);
+  el.querySelector('.type').textContent=f||book.format;
+  el.querySelector('.meta .icon').outerHTML=icon(symbols[f||book.format]);
   mark.classList.toggle('saved',saved.has(book.i));
   mark.setAttribute('aria-pressed',String(saved.has(book.i)));
   mark.setAttribute('aria-label',(saved.has(book.i)?'Unsave ':'Save ')+book.title);
  }
 }
-function reset(){ $('#query').value=$('#topic').value=$('#format').value='';update() }
+function reset(){ $('#level').value=$('#query').value=$('#format').value='';update() }
 $('.empty button').onclick=()=>{savedOnly=false;reset()};
 $('#saved').onclick=()=>{savedOnly=!savedOnly;reset()};
-for(const [id,options] of [['topic',topics],['format',formats]]){
+for(const [id,options] of [['topic',topics],['level',levels],['format',formats]]){
  const el=$('#'+id);
  options.forEach(name=>el.add(new Option(name,name)));
  el.onchange=update;
@@ -282,88 +401,45 @@ document.addEventListener('keydown',e=>{
  if(e.key==='/'&&!e.metaKey&&!e.altKey&&!e.ctrlKey&&!$('dialog').open&&!['INPUT','SELECT'].includes(e.target.tagName)){e.preventDefault();$('#query').focus()}
 });
 const modal=$('dialog');
-let request;
-const raw='https://raw.githubusercontent.com/ManoharVit/eBooks/f4f10f9107ef468379086719fa6c6cd0960b9c68/';
-const cache={};
-async function readingLink(book,el,signal){
- try{
-  if(!cache.sources){
-   const r=await fetch(location.protocol==='file:'?raw+'SOURCES.md':'./SOURCES.md',{signal});
-   if(!r.ok)throw Error();
-   cache.sources=await r.text();
-  }
-  const entry=cache.sources.split('| ['+book.title+'](')[1];
-  if(entry){
-   const url=new URL(entry.split(')')[0]);
-   if(url.protocol==='https:'){el.href=url.href;el.innerHTML='Read online '+icon('external')}
-  }
- }catch{ /* The credits page also contains all reading links. */ }
-}
-async function download(item,btn,signal){
- const status=$('#status'),label=btn.innerHTML;
- const buttons=all('.actions button');
- buttons.forEach(b=>b.disabled=true);
- try{
-  status.textContent='Preparing download…';
-  const buffer=new Uint8Array(item.bytes);
-  let offset=0;
-  for(const file of item.files){
-   const r=await fetch(raw+file,{signal});
-   if(!r.ok)throw Error('Request failed');
-   const reader=r.body.getReader();
-   for(;;){
-    const {done,value}=await reader.read();
-    if(done)break;
-    buffer.set(value,offset);offset+=value.length;
-    btn.textContent='Downloading '+Math.floor(100*offset/item.bytes)+'%';
-   }
-  }
-  if(offset!==item.bytes)throw Error('Size mismatch');
-  btn.textContent='Verifying…';
-  const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',buffer));
-  if([...bytes].map(v=>v.toString(16).padStart(2,'0')).join('')!==item.sha256)throw Error('Hash mismatch');
-  if(signal.aborted)return;
-  const type=item.name.endsWith('.pdf')?'application/pdf':item.name.endsWith('.epub')?'application/epub+zip':'application/zip';
-  const link=document.createElement('a');
-  link.href=URL.createObjectURL(new Blob([buffer],{type}));
-  link.download=item.name;link.textContent='Save verified file';
-  status.replaceChildren('Download ready. ',link);
-  link.click();
-  signal.addEventListener('abort',()=>setTimeout(()=>URL.revokeObjectURL(link.href),60000),{once:true});
- }catch(e){
-  if(!signal.aborted)status.innerHTML='Download could not be verified. Try again or use the <a href="https://github.com/ManoharVit/eBooks#read-offline" target="_blank" rel="noopener">offline instructions</a>.';
- }finally{buttons.forEach(b=>b.disabled=false);btn.innerHTML=label}
-}
+// Both GitHub Pages and a local checkout serve the same files under books/.
 function openBook(b){
- request?.abort();request=new AbortController();
- const signal=request.signal;
  $('#art').innerHTML=cover(b);
- $('.topic').textContent=b.topic+' · '+b.format;
+ $('.topic').textContent=b.topic+' · '+b.level;
  $('#booktitle').textContent=b.title;
  $('#summary').textContent=b.description;
- $('#status').textContent='';
  const area=$('.actions');
- area.innerHTML='<a class="primary" target="_blank" rel="noopener" href="https://github.com/ManoharVit/eBooks/blob/main/SOURCES.md#credits-and-reading-links">Find reading link '+icon('external')+'</a>';
- readingLink(b,area.firstElementChild,signal);
- if(b.file>=0){
-  const files=b.format==='EPUB'?manifest.slice(b.file,b.file+2):[manifest[b.file]];
-  files.forEach((entry,i)=>{
-   const btn=document.createElement('button');
-   btn.innerHTML=icon('download')+'Download '+(files.length>1?'Vol. '+(i+1):entry.name.split('.').pop().toUpperCase())+' · '+(entry.bytes/1e6).toFixed(1)+' MB';
-   btn.onclick=()=>download(entry,btn,signal);area.append(btn);
-  });
+ area.replaceChildren();
+ const selected=$('#format').value;
+ const ordered=[...b.files].sort((x,y)=>Number(formatOf(y)===selected)-Number(formatOf(x)===selected));
+ for(const name of ordered){
+  const item=files[name];
+  const format=formatOf(name);
+  const label=format==='Notebooks'?'notebooks (ZIP)':format==='HTML'?'HTML (ZIP)':format==='EPUB'?'EPUB vol. '+(b.files.indexOf(name)+1):'PDF';
+  const link=document.createElement('a');
+  link.className=area.children.length?'':'primary';
+  link.setAttribute('href','./books/'+name);
+  link.download=name;
+  link.innerHTML=icon('download')+'Download '+label+' · '+(item.bytes/1e6).toFixed(1)+' MB';
+  area.append(link);
  }
- if(b.i===12)area.insertAdjacentHTML('beforeend','<a href="https://github.com/ManoharVit/eBooks#computer-vision" target="_blank" rel="noopener">Get the Quarto files '+icon('external')+'</a>');
+ const pdf=b.files.find(n=>n.endsWith('.pdf'));
+ if(pdf){
+  const read=document.createElement('a');
+  read.setAttribute('href','./books/'+pdf);
+  read.target='_blank';read.rel='noopener';
+  read.innerHTML='Open PDF '+icon('external');
+  area.append(read);
+ }
+ $('#status').textContent=b.format==='HTML'?'Extract the ZIP before opening the book.':b.format==='EPUB'?'Open either volume in an EPUB reader.':'';
  modal.showModal();modal.scrollTop=0;
 }
 $('.close').onclick=()=>modal.close();
-modal.addEventListener('close',()=>request?.abort());
 modal.onclick=e=>{if(e.target===modal)modal.close()};
 const symbols={PDF:'file',HTML:'code',Online:'web',EPUB:'book',Notebooks:'code'};
 for(const b of books){
  const card=document.createElement('article');card.id='b'+b.i;
  card.innerHTML=`<button class="tile" aria-label="View ${b.title}">${cover(b)}<span class="listTitle">${b.title}</span></button>
- <div class="meta">${icon(symbols[b.format])}${b.format==='Online'?'Online':b.format}</div>
+ <div class="meta">${icon(symbols[b.format])}<span class="type">${b.format}</span><span class="dot"></span>${b.level}</div>
  <button class="mark">${icon('bookmark')}</button>`;
  card.querySelector('.tile').onclick=()=>openBook(b);
  card.querySelector('.mark').onclick=()=>{
