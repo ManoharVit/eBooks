@@ -65,9 +65,9 @@ The PDFs, EPUBs, notebooks and HTML pages retain their source contents. The file
 | [Natural Language Processing with Python](https://github.com/nltk/nltk.github.com/tree/master/book) | Online Python 3 edition. The book directory, local illustrations and stylesheet are packaged together. | [CC BY-NC-ND 3.0 US][ndus] |
 | [Foundations of Computer Vision](https://visionbook.mit.edu/copyright.html) | MIT Press. [Source and figures](https://github.com/Foundations-of-Computer-Vision/visionbook/tree/2cadfde3fbd86c0f894d1c58bc73d081a2f4b7cd) maintained by the book team. | [CC BY-NC-ND 4.0][nd4] for the complete work. Separately credited components have their own terms. |
 | [Interpretable Machine Learning](https://github.com/christophM/interpretable-ml-book/tree/gh-pages) | Third edition, web archive of the published site. | [CC BY-NC-SA 4.0][sa4] |
-| [Machine Learning Systems](https://mlsysbook.ai/about/license.html) | MIT Press. [Introduction to Machine Learning Systems and Scaling Machine Learning Systems](https://github.com/harvard-edge/cs249r_book/releases/tag/vol1-v0.8.3%2Bvol2-v0.3.3), EPUB. | [CC BY-NC-ND 4.0][nd4] |
+| [Machine Learning Systems](https://mlsysbook.ai/about/license.html) | MIT Press. [Introduction to Machine Learning Systems and Scaling Machine Learning Systems](https://github.com/harvard-edge/cs249r_book/releases/tag/vol1-v0.8.3%2Bvol2-v0.3.3), PDF and EPUB. | [CC BY-NC-ND 4.0][nd4] |
 | [Reinforcement Learning: An Introduction](https://www.andrew.cmu.edu/course/10-703/textbook/BartoSutton.pdf) | © 2018 Richard S. Sutton and Andrew G. Barto. MIT Press, second edition, via Carnegie Mellon University. | [CC BY-NC-ND 2.0][nd2] |
-| [Artificial Intelligence: Foundations of Computational Agents](https://artint.info/3e/html/ArtInt3e.html) | © 2023 David L. Poole and Alan K. Mackworth. Cambridge University Press, third edition. HTML pages and local assets. | [CC BY-NC-ND 4.0][nd4] for the HTML edition |
+| [Artificial Intelligence: Foundations of Computational Agents](https://artint.info/3e/html/ArtInt3e.html) | © 2023 David L. Poole and Alan K. Mackworth. Cambridge University Press, third edition. PDF, HTML pages and local assets. | [CC BY-NC-ND 4.0][nd4] for the PDF and HTML editions |
 | [Algorithms for Decision Making](https://algorithmsbook.com/) | © 2022 Massachusetts Institute of Technology. [PDF copy](https://digitalvisionconsulting.com/wp-content/uploads/2022/04/Algorithms-for-Decision-Making.pdf). | CC BY-NC-ND per the copyright page |
 | [Probabilistic Machine Learning: An Introduction](https://probml.github.io/pml-book/book1.html) | Kevin P. Murphy, MIT Press, 2022. [Author PDF](https://github.com/probml/pml-book/releases/latest/download/book1.pdf). | CC BY-NC-ND per the copyright page |
 
@@ -81,3 +81,33 @@ External downloads may change independently of this collection.
 [nd2]: https://creativecommons.org/licenses/by-nc-nd/2.0/
 [nc3]: https://creativecommons.org/licenses/by-nc/3.0/
 [mit]: https://opensource.org/license/mit
+
+## PDF editions and print copies
+
+The [third edition of Artificial Intelligence](https://artint.info/3e/ArtInt3e.pdf) and [both volumes of Machine Learning Systems](https://github.com/harvard-edge/cs249r_book/releases/tag/vol1-v0.8.3%2Bvol2-v0.3.3) are unchanged PDF downloads. Their original licenses and notices apply.
+
+The following PDFs are print copies made from the archived editions. They include page numbers and PDF bookmarks. The ZIP files retain the original interactive formats.
+
+- **Python Data Science Handbook** includes the 66 numbered notebooks, rendered with their saved outputs.
+- **Natural Language Processing with Python** includes the online Python 3 edition from the preface through chapter 12, bibliography and index.
+- **Interpretable Machine Learning** includes the third edition’s 42 web sections through the references.
+
+## Cover images
+
+The shelf displays the images below as supplied by the book sites, publishers or archived editions. All other thumbnails show the entire first page of the local PDF, including title pages where there is no illustrated jacket. Cover rights remain with the respective creators and publishers. A print cover may identify a title whose downloadable edition is the web version.
+
+- [Think Python](https://greenteapress.com/thinkpython2/think_python2_medium.jpg)
+- [Think Stats](https://greenteapress.com/thinkstats2/thinkstats2cover.jpg)
+- [Python Data Science Handbook](https://github.com/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/figures/PDSH-cover.png)
+- [The Linux Command Line](https://linuxcommand.org/images/TLCL_3rdEd_Cover-225.jpg)
+- [Think Java](https://greenteapress.com/wp/wp-content/uploads/2020/06/think_java_covr_large.png)
+- [Python for Everybody](https://www.py4e.com/cover3.png)
+- [Natural Language Processing with Python](https://covers.oreillystatic.com/images/9780596516499/lrg.jpg)
+- [Think Bayes](https://covers.oreillystatic.com/images/0636920030720/lrg.jpg)
+- [Think DSP](https://greenteapress.com/wp/wp-content/uploads/2016/01/think_dsp_cover.jpg)
+- [Think Complexity](https://greenteapress.com/wp/wp-content/uploads/2018/09/think_complexity_2e.jpg)
+- [Understanding Deep Learning](https://udlbook.github.io/udlbook/assets/book_cover-B3FyEkB6.jpg)
+- [Interpretable Machine Learning](https://github.com/christophM/interpretable-ml-book/blob/gh-pages/images/cover.jpg)
+- [Artificial Intelligence](https://assets.cambridge.org/97810092/58197/cover/9781009258197.jpg)
+- [Algorithms for Decision Making](https://algorithmsbook.com/assets/img/afdm-800.jpg)
+- [Probabilistic Machine Learning](https://probml.github.io/pml-book/cover1.jpg)

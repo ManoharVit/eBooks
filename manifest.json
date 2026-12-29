@@ -222,5 +222,53 @@
     ],
     "sha256": "575633ce337c3bbf17eff3f12b58bba9cc1023071d75186dea7856094ff6eec5",
     "bytes": 2372461
+  },
+  {
+    "name": "artificial-intelligence.pdf",
+    "files": [
+      "books/artificial-intelligence.pdf"
+    ],
+    "sha256": "bbeb1fc179578b58bf5e2c6a6e10da53ce0bca0265a902de60b4f77ae706a844",
+    "bytes": 15360980
+  },
+  {
+    "name": "interpretable-machine-learning.pdf",
+    "files": [
+      "books/interpretable-machine-learning.pdf"
+    ],
+    "sha256": "0e8d12abfe61c15c663a91d1786630f9b3e971a0cc6319e8847982b609d1c82c",
+    "bytes": 21008013
+  },
+  {
+    "name": "ml-systems-vol-1.pdf",
+    "files": [
+      "books/ml-systems-vol-1.pdf"
+    ],
+    "sha256": "c8e49ca88aefd4891aa2670ca6bba3110b7b0caf21eb445dbb045b9adceaed03",
+    "bytes": 60744824
+  },
+  {
+    "name": "ml-systems-vol-2.pdf",
+    "files": [
+      "books/ml-systems-vol-2.pdf"
+    ],
+    "sha256": "63acaf09786f1ac64444481b9adb890aa4f46cc0b98644e65848149f87cc1249",
+    "bytes": 79577754
+  },
+  {
+    "name": "nlp-with-python.pdf",
+    "files": [
+      "books/nlp-with-python.pdf"
+    ],
+    "sha256": "f134311a7763ab6ac8d38a994a4a7ad3c53e87a5ad876118fab814cc85a97ab8",
+    "bytes": 18494005
+  },
+  {
+    "name": "python-data-science-handbook.pdf",
+    "files": [
+      "books/python-data-science-handbook.pdf"
+    ],
+    "sha256": "ac219dc6a05fa6812182e66667beb35e131f960d848455e56c13b53c4aa7df6b",
+    "bytes": 11421592
   }
 ]
