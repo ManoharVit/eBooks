@@ -1,0 +1,32 @@
+name: Archive verified PDF editions
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-pdf-editions.yml']
+permissions:
+  contents: write
+jobs:
+  archive:
+    if: github.repository == 'ManoharVit/eBooks'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check edition hashes before adding books
+        run: |
+          set -euo pipefail
+          archive() {
+            local dest="books/$1.pdf" temp="$RUNNER_TEMP/$1.pdf"
+            curl --proto '=https' -fsSL --retry 3 --max-time 300 "$3" -o "$temp"
+            echo "$2  $temp" | sha256sum -c -
+            if test -e "$dest"; then cmp "$dest" "$temp"; else cp "$temp" "$dest"; fi
+            git add -- "$dest"
+          }
+          archive artificial-intelligence bbeb1fc179578b58bf5e2c6a6e10da53ce0bca0265a902de60b4f77ae706a844 'https://artint.info/3e/ArtInt3e.pdf'
+          archive ml-systems-vol-1 c8e49ca88aefd4891aa2670ca6bba3110b7b0caf21eb445dbb045b9adceaed03 'https://github.com/harvard-edge/cs249r_book/releases/download/vol1-v0.8.3%2Bvol2-v0.3.3/Machine-Learning-Systems-Vol1.pdf'
+          archive ml-systems-vol-2 63acaf09786f1ac64444481b9adb890aa4f46cc0b98644e65848149f87cc1249 'https://github.com/harvard-edge/cs249r_book/releases/download/vol1-v0.8.3%2Bvol2-v0.3.3/Machine-Learning-Systems-Vol2.pdf'
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Store AI Foundations and both Machine Learning Systems PDFs'
+          git push origin HEAD:main
