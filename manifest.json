@@ -270,5 +270,13 @@
     ],
     "sha256": "ac219dc6a05fa6812182e66667beb35e131f960d848455e56c13b53c4aa7df6b",
     "bytes": 11421592
+  },
+  {
+    "name": "automate-python-3.pdf",
+    "files": [
+      "books/automate-python-3.pdf"
+    ],
+    "sha256": "ea04351379bb9b3d05c1c2a1f2b86a950e1e28dfa66df918d28c1f7e019eb9d9",
+    "bytes": 11244926
   }
 ]
