@@ -2,6 +2,19 @@
 
 This is a noncommercial study collection. Return to the [bookshelf](https://manoharvit.github.io/eBooks/) to download the hosted editions. Copyright stays with the respective rights holders. No single license covers this repository. Please keep the original credits, license notices and third-party acknowledgments when sharing a book.
 
+## Frontend reading path
+
+All six downloads are complete local PDF files. The three documentation selections use their own first pages as thumbnails. Links in the PDFs lead to the original lessons and interactive examples.
+
+- **Web Design Primer** by Richard Adams and Ahmed Sagarwala, Ryerson University, 2018. [Book and contributors](https://pressbooks.library.torontomu.ca/webdesign/), [original PDF](https://pressbooks.library.torontomu.ca/webdesign/open/download?type=pdf), [original cover](https://pressbooks.library.torontomu.ca/webdesign/wp-content/uploads/sites/25/2019/01/webdesignprimer_cover-1.png). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) except where noted. See the image credits in the book.
+- **Eloquent JavaScript** uses the same fourth edition listed below. Its saved-book ID and original PDF are unchanged.
+- **The TypeScript Handbook** by Microsoft and contributors. [Handbook](https://www.typescriptlang.org/docs/handbook/intro.html) · [CC BY 4.0](https://github.com/microsoft/TypeScript-Website/blob/v2/LICENSE) · [MIT code license](https://github.com/microsoft/TypeScript-Website/blob/v2/LICENSE-CODE). The print copy includes the handbook’s 16 core chapters from the introduction through Modules. It omits interactive controls. The MIT notice is included at the end.
+- **Frontend Field Notes** is an original practice guide prepared for this collection. Its eleven labs explore one bookmark button. References include the [React compiler](https://react.dev/learn/react-compiler/introduction), [Next.js](https://nextjs.org/docs/app/getting-started/server-and-client-components), [Vue](https://vuejs.org/guide/), [Svelte](https://svelte.dev/docs/svelte/overview), [SvelteKit](https://svelte.dev/docs/kit/routing), [Astro](https://astro.build/), [Angular](https://angular.dev/guide/signals), [Solid](https://docs.solidjs.com/reference/solid-js/reactivity/create-signal/), [Qwik](https://qwik.dev/docs/core/events/), [Vite](https://vite.dev/guide/), [Tailwind CSS](https://tailwindcss.com/docs/installation/using-vite) and [Tauri](https://v2.tauri.app/start/).
+- **Learn React** by React documentation contributors. [React lessons](https://react.dev/learn) · [CC BY 4.0](https://github.com/reactjs/react.dev/blob/main/LICENSE-DOCS.md). The print selection includes 12 main lessons. It omits the live environments, challenges, hidden files and supporting styles. Diagram descriptions are supplied as text.
+- **Vue 3 Essentials** by Yuxi (Evan) You and Vue documentation contributors, © 2019–present. [Vue guide](https://vuejs.org/guide/essentials/application.html) · [CC BY 4.0](https://github.com/vuejs/docs/blob/main/LICENSE). Twelve chapters focus on the Composition API. Images, interactive demos and Options API variants are excluded.
+
+The documentation PDFs are unofficial print editions. Text and code have been reflowed for A4 with linked contents, bookmarks, page numbers and source links.
+
 ## Testing and automation essentials
 
 The four reference entries identify books that readers can request from a library. Their full texts are outside this repository. The original jacket images identify each edition and remain the property of their rights holders.

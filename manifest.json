@@ -278,5 +278,45 @@
     ],
     "sha256": "ea04351379bb9b3d05c1c2a1f2b86a950e1e28dfa66df918d28c1f7e019eb9d9",
     "bytes": 11244926
+  },
+  {
+    "name": "frontend-field-notes.pdf",
+    "files": [
+      "books/frontend-field-notes.pdf"
+    ],
+    "bytes": 88835,
+    "sha256": "624248a66adbc83d8eefc99bb5338326fece062c2ca7fd441f963279a2c5deee"
+  },
+  {
+    "name": "react-lessons.pdf",
+    "files": [
+      "books/react-lessons.pdf"
+    ],
+    "bytes": 429684,
+    "sha256": "ab4073d0353490853a497ddd1dcf284caeeb314ceacc7453fc197fbbc835eebe"
+  },
+  {
+    "name": "typescript-handbook.pdf",
+    "files": [
+      "books/typescript-handbook.pdf"
+    ],
+    "bytes": 573745,
+    "sha256": "c8e5a58f5d870b40e2dfc7f6c96408f7071da8207bdc4d58879d1dc380aec416"
+  },
+  {
+    "name": "vue-essentials.pdf",
+    "files": [
+      "books/vue-essentials.pdf"
+    ],
+    "bytes": 319435,
+    "sha256": "6260b7fc94e0456e262679046e574b55f420a07d53b5ff671018e13796d192f1"
+  },
+  {
+    "name": "web-design-primer.pdf",
+    "files": [
+      "books/web-design-primer.pdf"
+    ],
+    "bytes": 8722215,
+    "sha256": "00b5e3210269018fbce9c2e368920aee8288689290175e62f2b56fa7871469ab"
   }
 ]

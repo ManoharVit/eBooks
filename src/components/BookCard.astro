@@ -1,0 +1,48 @@
+---
+import { downloads, type Book } from '../catalog'
+import Icon from './Icon.astro'
+interface Props { book: Book, section: string }
+const {book: b, section} = Astro.props
+const files = downloads(b)
+const types = files.length ? [...new Set(files.map(f=>f.kind))] : ['Reference']
+const first = files[0]
+const rank = b.step ? 'Step '+b.step : b.priority ? 'Priority '+b.priority : ''
+const words = [b.title,b.author,b.description,b.isbn,b.topic,b.keywords,...types].join(' ')
+---
+<article id={'b'+b.id} class:list={{priority:b.priority, step:b.step}}
+  data-group={section} data-key={b.id} data-title={b.title} data-search={words}
+  data-level={b.level} data-topic={b.topic} data-types={types.join(' ')}>
+  <a class="tile" href={first?'./books/'+first.name:b.publisher} aria-label={'View '+b.title}>
+    <span class="cover"><img src={'./covers/'+b.covers[0]} alt="" loading={b.priority?'eager':'lazy'} decoding="async"/></span>
+    <span class="listTitle">
+      {rank && <span class="rank">{rank}</span>}{b.title}
+      <span class="blurb">{b.description}</span>
+    </span>
+  </a>
+  <div class="meta">
+    {first ? <a class="type direct" download={first.name} href={'./books/'+first.name}
+      aria-label={'Download '+b.title+' '+first.label}>↓ {first.label}</a> : <span class="type">Reference</span>}
+    <span class="dot"></span><span class="difficulty">{b.level}</span>
+  </div>
+  <button class="mark" aria-label={'Save '+b.title} aria-pressed="false"><Icon name="bookmark"/></button>
+  <template>
+    <div id="art" class:list={{volumes:b.covers.length>1}}>
+      {b.covers.map((file,i)=><span class="cover"><img src={'./covers/'+file} alt={b.covers.length>1?'Volume '+(i+1):''}/></span>)}
+    </div>
+    <div>
+      <div class="topic">{b.topic} · {b.level}</div>
+      <h2 id="booktitle">{b.title}</h2>
+      {b.author && <p id="author">{b.author}</p>}
+      <p id="summary">{b.description}</p>
+      <div class="actions">
+        {b.publisher && <a href={b.publisher} rel="noopener noreferrer" target="_blank">Publisher details <Icon name="external"/></a>}
+        {files.map(file=><a data-kind={file.kind} download={file.name} href={'./books/'+file.name}>
+          <Icon name="download"/> Download {file.label} · {file.size}
+        </a>)}
+        {files.filter(f=>f.kind==='PDF').map(f=><a target="_blank" rel="noopener" href={'./books/'+f.name}>Open {f.label} <Icon name="external"/></a>)}
+      </div>
+      {b.edition && <p id="status">{b.edition}</p>}
+    </div>
+  </template>
+  {files.length>1 && <noscript>{files.slice(1).map(f=><a class="direct" download={f.name} href={'./books/'+f.name}>{f.label} </a>)}</noscript>}
+</article>

@@ -1,0 +1,502 @@
+[
+  {
+    "priority": 1,
+    "topic": "Testing",
+    "level": "Beginner–Intermediate",
+    "files": [],
+    "covers": [
+      "pytest-2.jpg"
+    ],
+    "description": "Write your first pytest test, then use fixtures and parametrization to exercise the same function with different inputs.",
+    "author": "Brian Okken",
+    "publisher": "https://pragprog.com/titles/bopytest2/python-testing-with-pytest-second-edition/",
+    "isbn": "9781680508604",
+    "edition": "Reading recommendation only. Ask your library for ISBN 9781680508604.",
+    "id": 31,
+    "title": "Python Testing with pytest, 2nd Edition"
+  },
+  {
+    "priority": 2,
+    "topic": "Testing",
+    "level": "Beginner–Intermediate",
+    "files": [],
+    "covers": [
+      "test-design.jpg"
+    ],
+    "description": "Learn how to choose test cases. Try boundary values on an age field, then use a decision table to check combinations of rules.",
+    "author": "Lee Copeland",
+    "publisher": "https://us.artechhouse.com/A-Practitioners-Guide-to-Software-Test-Design-P756.aspx",
+    "isbn": "9781580537919",
+    "edition": "Reading recommendation only. Ask your library for ISBN 9781580537919.",
+    "id": 32,
+    "title": "A Practitioner’s Guide to Software Test Design"
+  },
+  {
+    "priority": 3,
+    "topic": "Automation",
+    "level": "Beginner",
+    "files": [
+      "automate-python-3.pdf"
+    ],
+    "covers": [
+      "automate-python-3.webp"
+    ],
+    "description": "Start with Python basics, then automate a task such as renaming files or updating a spreadsheet. Chapter 5 covers debugging.",
+    "author": "Al Sweigart",
+    "edition": "583-page print copy of the free web edition. Includes all 24 chapters, both appendices and the index.",
+    "id": 33,
+    "title": "Automate the Boring Stuff with Python, 3rd Edition"
+  },
+  {
+    "priority": 4,
+    "topic": "Testing",
+    "level": "Beginner–Intermediate",
+    "files": [],
+    "covers": [
+      "postman-2.jpg"
+    ],
+    "description": "Build requests in Postman, check response data and group API tests into collections that you can run again.",
+    "author": "Dave Westerveld",
+    "publisher": "https://www.packtpub.com/en-us/product/api-testing-and-development-with-postman-9781804617908",
+    "isbn": "9781804617908",
+    "edition": "Reading recommendation only. Ask your library for ISBN 9781804617908.",
+    "id": 34,
+    "title": "API Testing and Development with Postman, 2nd Edition"
+  },
+  {
+    "priority": 5,
+    "topic": "Testing",
+    "level": "Intermediate",
+    "files": [],
+    "covers": [
+      "effective-testing.jpg"
+    ],
+    "description": "Turn a requirement into a set of tests, measure what they cover and decide when a test double will help. Examples use Java.",
+    "author": "Maurício Aniche",
+    "publisher": "https://www.manning.com/books/effective-software-testing",
+    "isbn": "9781633439931",
+    "edition": "Reading recommendation only. Ask your library for ISBN 9781633439931.",
+    "id": 35,
+    "title": "Effective Software Testing"
+  },
+  {
+    "id": 36,
+    "title": "Web Design Primer",
+    "topic": "Frontend",
+    "level": "Beginner",
+    "description": "Plan a page layout and learn how HTML and CSS work together. Start with the chapters on typography and color.",
+    "edition": "Original 2018 edition, 114 pages. Some software instructions reflect older versions.",
+    "keywords": "HTML CSS web design responsive",
+    "covers": [
+      "web-design-primer.png"
+    ],
+    "files": [
+      "web-design-primer.pdf"
+    ],
+    "step": 1
+  },
+  {
+    "topic": "Programming",
+    "level": "Beginner",
+    "files": [
+      "eloquent-javascript.pdf"
+    ],
+    "description": "Learn JavaScript from small expressions to interactive web pages. Start by writing a loop that prints a triangle.",
+    "covers": [
+      "eloquent-javascript.png"
+    ],
+    "id": 20,
+    "title": "Eloquent JavaScript",
+    "step": 2
+  },
+  {
+    "id": 37,
+    "title": "The TypeScript Handbook",
+    "topic": "Frontend",
+    "level": "Intermediate",
+    "description": "Give a book a title and a numeric ID, then learn how to narrow types and model optional fields. Read Everyday Types first.",
+    "edition": "132-page print copy of the 16 core handbook chapters. The playground examples are static.",
+    "keywords": "TypeScript TS types generics",
+    "covers": [
+      "typescript-handbook.png"
+    ],
+    "files": [
+      "typescript-handbook.pdf"
+    ],
+    "step": 3
+  },
+  {
+    "id": 38,
+    "title": "Frontend Field Notes",
+    "topic": "Frontend",
+    "level": "Beginner",
+    "description": "Build a bookmark button with plain HTML, then compare it across frameworks. Eleven short labs cover state, routing, styling and storage.",
+    "edition": "Original 12-page practice guide. Choose one framework after the first lab. The examples assume separate starter projects.",
+    "keywords": "React React Compiler Server Components Next.js Nextjs Turbopack Vue Svelte SvelteKit Runes Astro Angular SolidJS Qwik TypeScript Vite Tailwind CSS Tauri",
+    "covers": [
+      "frontend-field-notes.png"
+    ],
+    "files": [
+      "frontend-field-notes.pdf"
+    ],
+    "step": 4
+  },
+  {
+    "id": 39,
+    "title": "Learn React",
+    "topic": "Frontend",
+    "level": "Beginner",
+    "description": "Build your first component, render a list and update a saved item with state. Start here after you know JavaScript functions and arrays.",
+    "edition": "12 lessons from the React documentation, formatted for print. Follow the chapter links for live examples and challenges.",
+    "keywords": "React.js ReactJS JSX hooks state components",
+    "covers": [
+      "react-lessons.png"
+    ],
+    "files": [
+      "react-lessons.pdf"
+    ],
+    "step": 5
+  },
+  {
+    "id": 40,
+    "title": "Vue 3 Essentials",
+    "topic": "Frontend",
+    "level": "Beginner",
+    "description": "Use a template to display a reading list. Learn how refs, computed properties and events keep the interface in sync.",
+    "edition": "12 chapters from the Vue Essentials guide, focused on the Composition API. Live demos and illustrations are omitted.",
+    "keywords": "Vue.js VueJS Composition API directives reactivity",
+    "covers": [
+      "vue-essentials.png"
+    ],
+    "files": [
+      "vue-essentials.pdf"
+    ],
+    "step": 6
+  },
+  {
+    "topic": "Programming",
+    "level": "Beginner",
+    "files": [
+      "think-python-2.pdf",
+      "think-python.zip"
+    ],
+    "description": "Learn Python through small programs, functions, recursion and data structures. Start with the first two chapters. The PDF is the second edition and the notebooks are the third.",
+    "covers": [
+      "think-python-2.jpg"
+    ],
+    "id": 0,
+    "title": "Think Python"
+  },
+  {
+    "topic": "Programming",
+    "level": "Beginner",
+    "files": [
+      "pro-git.pdf"
+    ],
+    "description": "Follow a change from your working directory to a commit, then use branches, merges and remotes to collaborate.",
+    "covers": [
+      "pro-git.png"
+    ],
+    "id": 1,
+    "title": "Pro Git"
+  },
+  {
+    "topic": "Data science",
+    "level": "Intermediate",
+    "files": [
+      "think-stats-2.pdf",
+      "think-stats.zip"
+    ],
+    "description": "Explore distributions and compare samples with Python. The PDF is the second edition and the notebooks are the third. Start with the chapter on exploratory analysis.",
+    "covers": [
+      "think-stats-2.jpg"
+    ],
+    "id": 2,
+    "title": "Think Stats"
+  },
+  {
+    "topic": "Data science",
+    "level": "Intermediate",
+    "files": [
+      "python-data-science-handbook.pdf",
+      "python-data-science-handbook.zip"
+    ],
+    "description": "Work through examples of array operations, data cleaning, visualization and model fitting in Jupyter notebooks.",
+    "covers": [
+      "python-data-science-handbook.png"
+    ],
+    "edition": "PDF print copy of the notebooks. Download the ZIP to run the examples in Jupyter.",
+    "id": 3,
+    "title": "Python Data Science Handbook"
+  },
+  {
+    "topic": "Systems",
+    "level": "Beginner",
+    "files": [
+      "linux-command-line.pdf"
+    ],
+    "description": "Learn to navigate folders, find text and connect shell commands. Start in a practice folder and try pwd and ls.",
+    "covers": [
+      "linux-command-line.jpg"
+    ],
+    "id": 21,
+    "title": "The Linux Command Line"
+  },
+  {
+    "topic": "Programming",
+    "level": "Beginner",
+    "files": [
+      "think-java.pdf"
+    ],
+    "description": "Build your first Java programs with variables, loops, methods and classes. Try making a temperature converter.",
+    "covers": [
+      "think-java.png"
+    ],
+    "id": 22,
+    "title": "Think Java"
+  },
+  {
+    "topic": "Programming",
+    "level": "Beginner",
+    "files": [
+      "think-cpp.pdf"
+    ],
+    "description": "An introduction to C++ through short problems. Practice functions, strings and vectors. The examples use classic C++ syntax.",
+    "covers": [
+      "think-cpp.png"
+    ],
+    "id": 23,
+    "title": "Think C++"
+  },
+  {
+    "topic": "Mathematics",
+    "level": "Beginner",
+    "files": [
+      "discrete-math.pdf"
+    ],
+    "description": "Explore counting, sequences, logic and graphs. Try drawing every possible route across a small grid.",
+    "covers": [
+      "discrete-math.png"
+    ],
+    "id": 24,
+    "title": "Discrete Mathematics: An Open Introduction"
+  },
+  {
+    "topic": "Programming",
+    "level": "Beginner",
+    "files": [
+      "python-for-everybody.pdf"
+    ],
+    "description": "Start here if you have never coded. Learn to turn a text file into useful information, one step at a time. Try counting how often each word appears.",
+    "covers": [
+      "python-for-everybody.png"
+    ],
+    "id": 30,
+    "title": "Python for Everybody"
+  },
+  {
+    "topic": "Algorithms",
+    "level": "Intermediate",
+    "files": [
+      "open-data-structures.pdf"
+    ],
+    "description": "Compare arrays, trees, hash tables and graphs in pseudocode. Start by tracing how a queue handles three insertions and a removal.",
+    "covers": [
+      "open-data-structures.png"
+    ],
+    "id": 25,
+    "title": "Open Data Structures"
+  },
+  {
+    "topic": "Systems",
+    "level": "Intermediate",
+    "files": [
+      "think-os.pdf"
+    ],
+    "description": "Look inside a running program to understand processes, memory and files. Some experience reading C code helps.",
+    "covers": [
+      "think-os.png"
+    ],
+    "id": 26,
+    "title": "Think OS"
+  },
+  {
+    "topic": "Language",
+    "level": "Intermediate",
+    "files": [
+      "nlp-with-python.pdf",
+      "nlp-with-python.zip"
+    ],
+    "description": "Analyze text with Python and NLTK, from tokenization and tagging to parsing.",
+    "covers": [
+      "nlp-with-python.jpg"
+    ],
+    "edition": "PDF print copy of the Python 3 web edition. For the HTML version, extract the ZIP and open book/index.html.",
+    "id": 10,
+    "title": "Natural Language Processing with Python"
+  },
+  {
+    "topic": "Data science",
+    "level": "Intermediate",
+    "files": [
+      "think-bayes.pdf"
+    ],
+    "description": "Use a few lines of Python to update probabilities as evidence arrives. This edition uses older Python syntax.",
+    "covers": [
+      "think-bayes.jpg"
+    ],
+    "id": 27,
+    "title": "Think Bayes"
+  },
+  {
+    "topic": "Signal processing",
+    "level": "Intermediate",
+    "files": [
+      "think-dsp.pdf"
+    ],
+    "description": "Turn sounds into data and study waves, filters and Fourier transforms with Python. Start by comparing two tones.",
+    "covers": [
+      "think-dsp.jpg"
+    ],
+    "id": 28,
+    "title": "Think DSP"
+  },
+  {
+    "topic": "Data science",
+    "level": "Intermediate",
+    "files": [
+      "think-complexity.pdf"
+    ],
+    "description": "Explore how simple rules produce surprising patterns in networks, simulations and cellular automata. Try changing one rule at a time.",
+    "covers": [
+      "think-complexity.jpg"
+    ],
+    "id": 29,
+    "title": "Think Complexity"
+  },
+  {
+    "topic": "Deep learning",
+    "level": "Intermediate",
+    "files": [
+      "neural-networks-and-deep-learning.pdf"
+    ],
+    "description": "Build a network to recognize handwritten digits and trace the calculations behind backpropagation. The PDF is a static capture.",
+    "covers": [
+      "neural-networks-and-deep-learning.png"
+    ],
+    "id": 6,
+    "title": "Neural Networks and Deep Learning"
+  },
+  {
+    "topic": "Deep learning",
+    "level": "Intermediate",
+    "files": [
+      "little-book-of-deep-learning.pdf"
+    ],
+    "description": "A compact, phone-friendly overview of neural networks, training, architectures and generative models.",
+    "covers": [
+      "little-book-of-deep-learning.png"
+    ],
+    "id": 7,
+    "title": "The Little Book of Deep Learning"
+  },
+  {
+    "topic": "Deep learning",
+    "level": "Advanced",
+    "files": [
+      "understanding-deep-learning.pdf"
+    ],
+    "description": "Explore how deep networks learn, why training can fail and how modern generative models work.",
+    "covers": [
+      "understanding-deep-learning.jpg"
+    ],
+    "id": 8,
+    "title": "Understanding Deep Learning"
+  },
+  {
+    "topic": "Machine learning",
+    "level": "Intermediate",
+    "files": [
+      "interpretable-machine-learning.pdf",
+      "interpretable-machine-learning.zip"
+    ],
+    "description": "Compare methods for explaining predictions, from interpretable models to feature importance and local explanations.",
+    "covers": [
+      "interpretable-machine-learning.jpg"
+    ],
+    "edition": "PDF print copy of the third edition. For the HTML version, extract the ZIP and open index.html.",
+    "id": 13,
+    "title": "Interpretable Machine Learning"
+  },
+  {
+    "topic": "AI systems",
+    "level": "Advanced",
+    "files": [
+      "ml-systems-vol-1.pdf",
+      "ml-systems-vol-2.pdf",
+      "ml-systems-vol-1.epub",
+      "ml-systems-vol-2.epub"
+    ],
+    "description": "Follow the path from a model to a deployed system. Volume one introduces the engineering foundations. Volume two covers scaling.",
+    "covers": [
+      "ml-systems-vol-1.png",
+      "ml-systems-vol-2.png"
+    ],
+    "id": 14,
+    "title": "Machine Learning Systems"
+  },
+  {
+    "topic": "Decision making",
+    "level": "Advanced",
+    "files": [
+      "reinforcement-learning.pdf"
+    ],
+    "description": "Study how agents learn from rewards through bandits, value functions, temporal differences and policy gradients.",
+    "covers": [
+      "reinforcement-learning.png"
+    ],
+    "id": 15,
+    "title": "Reinforcement Learning: An Introduction"
+  },
+  {
+    "topic": "AI systems",
+    "level": "Intermediate",
+    "files": [
+      "artificial-intelligence.pdf",
+      "artificial-intelligence.zip"
+    ],
+    "description": "Explore computational agents, search, reasoning and planning.",
+    "covers": [
+      "artificial-intelligence.jpg"
+    ],
+    "edition": "Third edition. For the HTML version, extract the ZIP and open ArtInt3e.html.",
+    "id": 16,
+    "title": "Artificial Intelligence: Foundations of Computational Agents"
+  },
+  {
+    "topic": "Decision making",
+    "level": "Advanced",
+    "files": [
+      "algorithms-for-decision-making.pdf"
+    ],
+    "description": "Work through algorithms for choosing actions under uncertainty, from single decisions to multiagent problems.",
+    "covers": [
+      "algorithms-for-decision-making.jpg"
+    ],
+    "id": 17,
+    "title": "Algorithms for Decision Making"
+  },
+  {
+    "topic": "Machine learning",
+    "level": "Advanced",
+    "files": [
+      "probabilistic-machine-learning.pdf"
+    ],
+    "description": "Approach prediction and inference through probability, from linear models to neural networks.",
+    "covers": [
+      "probabilistic-machine-learning.jpg"
+    ],
+    "id": 18,
+    "title": "Probabilistic Machine Learning: An Introduction"
+  }
+]

@@ -1,6 +1,6 @@
 # eBooks
 
-**26 free books** on programming, testing, automation, data science, mathematics and AI. The [books folder](books) holds 27 PDFs, six ZIP archives and two EPUB volumes. Machine Learning Systems has two volumes.
+**31 free books** on frontend development, programming, testing, automation, data science, mathematics and AI. The [books folder](books) holds 32 PDFs, six ZIP archives and two EPUB volumes. Machine Learning Systems has two volumes.
 
 ## Testing and automation essentials
 
@@ -13,6 +13,19 @@
 | 5 | Effective Software Testing | Intermediate | Reference only |
 
 The four reference titles are reading suggestions. You can find their ISBNs in the bookshelf and [SOURCES.md](SOURCES.md).
+
+## Frontend reading path
+
+Start with HTML and CSS, then try JavaScript in the browser. Use the fourth guide to compare the same bookmark button across frameworks. The last two guides are alternatives for your first component project.
+
+| Step | Title | Level | Download |
+| --- | --- | --- | --- |
+| 1 | Web Design Primer | Beginner | [PDF](books/web-design-primer.pdf) |
+| 2 | Eloquent JavaScript | Beginner | [PDF](books/eloquent-javascript.pdf) |
+| 3 | The TypeScript Handbook | Intermediate | [PDF](books/typescript-handbook.pdf) |
+| 4 | Frontend Field Notes | Beginner | [PDF](books/frontend-field-notes.pdf) |
+| 5 | Learn React | Beginner | [PDF](books/react-lessons.pdf) |
+| 6 | Vue 3 Essentials | Beginner | [PDF](books/vue-essentials.pdf) |
 
 ## Where to start
 
@@ -76,9 +89,24 @@ To get the entire collection, choose **Code → Download ZIP** and extract it. O
 
 Six other related titles remain outside the downloadable collection. See [SOURCES.md](SOURCES.md) for the optional reading list, credits, original editions and license terms. The computer vision source is a separate Git submodule and is excluded from the shelf.
 
+## Local development
+
+The site uses Astro, TypeScript, Vite and Tailwind CSS. Astro renders the catalog to HTML. JavaScript adds search, filters, bookmarks, reader preferences and book details. The download links also work without JavaScript.
+
+Use Node.js 24 LTS and run these commands from the repository root.
+
+```sh
+npm ci
+npm run check
+npm run build
+npm run preview
+```
+
+Open the preview URL under `/eBooks/`. For local editing, run `npm run dev`. The build produces a standalone `dist/index.html` and copies the library into `dist/`. The generated `index.html` at the repository root lets you open a checkout directly. Change the source files under `src/` and rebuild to update it.
+
 ## Adding a book
 
-1. Check that the edition permits redistribution. Keep its credits and license intact. Record the original URL, edition and terms in `SOURCES.md`.
-2. Place the complete PDF in `books/` and the original cover or first page in `covers/`. Record its size and SHA-256 in `manifest.json`.
-3. Add the title, level, file name, size and cover to `index.html`. Use a new stable ID to preserve saved books. Update the catalog here.
-4. Publish the same site, covers and book files to `gh-pages`. Verify each public download against its checksum.
+1. Check distribution terms and record the edition, credits, original URL and license in `SOURCES.md`.
+2. Put the complete file under `books/` and the cover or unaltered first page under `covers/`. Record the filename, path, byte count and SHA-256 in `manifest.json`.
+3. Add an entry to `src/data/books.json` with an unused numeric ID. Existing bookmarks depend on these IDs. Set `step` for frontend readings or `priority` for testing essentials. Keep the entries in reading order.
+4. Update this catalog and run the checks and build. Copy the built HTML to the repository root. Publish the contents of `dist/` to the `gh-pages` branch with its `.nojekyll` file.

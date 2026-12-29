@@ -1,1 +1,4 @@
 /offline/
+/node_modules/
+/.astro/
+/dist/

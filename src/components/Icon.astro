@@ -1,0 +1,21 @@
+---
+const icons = {
+bookmark:'<path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4Z"/>',
+grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+list:'<path d="M8 5h13M8 12h13M8 19h13M3 5h.8M3 12h.8M3 19h.8"/>',
+search:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
+github:'<path fill="currentColor" stroke="none" d="M12 .85A11.4 11.4 0 008.4 23c.58.1.78-.25.78-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.18 1.77 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.74-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.46-2.28 1.19-3.08-.12-.3-.52-1.46.11-3.04 0 0 .98-.32 3.16 1.18a11 11 0 015.74 0c2.2-1.5 3.15-1.18 3.15-1.18.64 1.58.25 2.74.13 3.04.74.8 1.18 1.82 1.18 3.08 0 4.41-2.7 5.38-5.26 5.67.42.36.79 1.06.79 2.14v3.01c0 .31.2.67.79.56A11.4 11.4 0 0012 .85"/>',
+close:'<path d="m6 6 12 12M6 18 18 6"/>',down:'<path d="m6 9 6 6 6-6"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M19 19l-1.4-1.4M5 19l1.4-1.4M19 5l-1.4 1.4"/>',
+moon:'<path d="M21 13A9 9 0 0111 3 9.1 9.1 0 1021 13Z"/>',
+file:'<path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h5"/>',
+web:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+download:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
+external:'<path d="M6 18 18 6M7 6h11v11"/>',
+code:'<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>',
+book:'<path d="M12 6C9 4 6 4 2 4v14c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v14"/>'
+};
+interface Props { name: keyof typeof icons }
+const {name} = Astro.props;
+---
+<svg class:list={['icon', 'glyph-'+name, {savedIcon:name==='bookmark'}]} aria-hidden="true" viewBox="0 0 24 24" set:html={icons[name]} />
