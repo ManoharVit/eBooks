@@ -47,6 +47,19 @@ test('a real download matches the repository checksum', async ({ page }) => {
   expect(createHash('sha256').update(await readFile(await download.path())).digest('hex')).toBe(file.sha256)
 })
 
+test('search and bookmarks work directly from disk', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.goto(new URL('../dist/index.html', import.meta.url).href)
+  await expect(page.locator('#saved')).toBeVisible()
+  await page.locator('#query').fill('Eloquent JavaScript')
+  const cards = page.locator('article:visible')
+  await expect(cards).toHaveCount(1)
+  await cards.locator('.mark').click()
+  await expect(page.locator('#saved .count')).toHaveText('1')
+  expect(errors).toEqual([])
+})
+
 test.describe('static catalog', () => {
   test.use({ javaScriptEnabled: false })
   test('all files stay on the Pages site without client scripts', async ({ page }) => {

@@ -3,10 +3,13 @@ import '../styles/shelf.css'
 import { books, groups } from '../catalog'
 import BookCard from '../components/BookCard.astro'
 import Icon from '../components/Icon.astro'
+import Controls from '../components/Controls'
 import Sketch from '../components/Sketch.astro'
 const topics = [...new Set(books.map(book=>book.topic))].sort()
-const levels = ['Beginner','Beginner–Intermediate','Intermediate','Advanced']
-const formats = ['PDF','Notebooks','HTML','EPUB','Reference']
+const options = {
+  topics, count: books.length,
+  paths: groups.slice(0,2).map(group => ({ id:group.id, label:group.short, count:group.entries.length }))
+}
 const free = books.filter(book=>book.files.length).length
 ---
 <!doctype html>
@@ -22,25 +25,15 @@ const free = books.filter(book=>book.files.length).length
 <body>
 <header><nav class="wrap" aria-label="Library">
 <a href="./" class="logo" aria-label="eBooks home"><svg viewBox="0 0 34 32" fill="currentColor"><rect x="1" y="3" width="6" height="27" rx="1"/><rect x="10" y="1" width="6" height="29" rx="1"/><path d="M18 5l6-2 9 25-6 2z"/><path stroke="var(--bg)" d="M1 9h6M10 24h6M20 10l6-2"/></svg>eBooks</a>
-<div class="row"><button class="action" id="saved" aria-pressed="false"><Icon name="bookmark"/>Saved <span class="count">0</span></button><span class="divider"></span>
-<button class="action" id="theme" aria-label="Use dark mode"><Icon name="sun"/><Icon name="moon"/></button>
+<div class="row"><div id="user-actions"></div>
 <a class="action" href="https://github.com/ManoharVit/eBooks" aria-label="GitHub repository" target="_blank" rel="noopener"><Icon name="github"/><span class="githubLabel">GitHub</span></a></div>
 </nav></header>
 <main class="wrap">
 <section class="hero"><div><h1>The Bookshelf</h1><p>{free} free books and {books.length-free} reading recommendations.</p></div>
 <Sketch/>
 </section>
-<section class="tools" aria-label="Find books">
-<label class="search"><Icon name="search"/><input id="query" type="search" autocomplete="off" placeholder="Search books" aria-label="Search books"><kbd>/</kbd></label>
-<label class="filter"><select id="topic" aria-label="Topic"><option value="">All topics</option>{topics.map(text=><option>{text}</option>)}</select><Icon name="down"/></label>
-<label class="filter"><select id="level" aria-label="Reading level"><option value="">All levels</option>{levels.map(text=><option>{text}</option>)}</select><Icon name="down"/></label>
-<label class="filter"><select id="format" aria-label="Format"><option value="">All formats</option>{formats.map(text=><option>{text}</option>)}</select><Icon name="down"/></label>
-<span class="results" aria-live="polite">{books.length} books</span>
-<div class="switch" role="group" aria-label="View"><button id="grid" aria-label="Grid view" aria-pressed="false"><Icon name="grid"/></button><button id="list" aria-label="List view" aria-pressed="true"><Icon name="list"/></button></div>
-</section>
-<div class="pathbar flex items-center gap-4 sm:gap-7" role="group" aria-label="Reading paths">
-  <a href="#shelf" data-path="">All books</a>
-  {groups.slice(0,2).map(group=><a href={'#'+group.id} data-path={group.id}>{group.short} <span class="ml-1.5 text-xs tabular-nums">{group.entries.length}</span></a>)}
+<div id="controls" data-options={JSON.stringify(options)}>
+  <Controls {...options} />
 </div>
 <section id="shelf" aria-label="Books" class="list">
   {groups.map(group=><>
@@ -48,10 +41,17 @@ const free = books.filter(book=>book.files.length).length
     {group.entries.map(book=><BookCard {book} section={group.id}/>)}
   </>)}
 </section>
-<div class="empty" hidden><h2></h2><p></p><button>Show all books</button></div>
+<div id="empty-state"></div>
 </main>
 <footer class="wrap"><span>eBooks · {books.length} titles</span><a href="https://github.com/ManoharVit/eBooks/blob/main/SOURCES.md">Credits &amp; licenses</a></footer>
 <dialog aria-labelledby="booktitle"><button class="action close" aria-label="Close details"><Icon name="close"/></button><div class="details"></div></dialog>
-<script src="../scripts/shelf.ts"></script>
+<script>
+  import { createElement } from 'react'
+  import { hydrateRoot } from 'react-dom/client'
+  import Controls from '../components/Controls'
+  // Keep the React client in the page's single portable module for offline copies.
+  const root = document.getElementById('controls')!
+  hydrateRoot(root, createElement(Controls, JSON.parse(root.dataset.options!)))
+</script>
 </body>
 </html>

@@ -198,3 +198,5 @@ body:has(dialog[open]){overflow:hidden}
 #theme[aria-label="Use dark mode"] .glyph-sun,#theme[aria-label="Use light mode"] .glyph-moon{display:none}
 #theme svg{width:19px}
 @media(max-width:600px){.pathbar a{font-size:13px}.pathbar{justify-content:space-between}.list .mark{position:relative;right:auto;bottom:auto}#shelf.list .priority .meta,#shelf.list .step .meta{display:flex;gap:3px 12px;min-height:36px}.list .meta{margin-left:60px}.list .meta .difficulty{font-size:12px}.list .meta .direct{padding:6px 0}}
+
+#user-actions,.bookmark-holder{display:contents}

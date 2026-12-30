@@ -91,7 +91,9 @@ Six other related titles remain outside the downloadable collection. See [SOURCE
 
 ## Local development
 
-The site uses Astro 7, TypeScript 6, Vite 8 and Tailwind CSS 4. Astro renders the catalog to HTML. JavaScript adds search, filters, bookmarks, reader preferences and book details. The download links also work without JavaScript.
+Astro 7 renders the catalog and download links as static HTML. React 19 handles search, filters, bookmarks and display preferences in `src/components/Controls.tsx`. Readers can still browse and download books with JavaScript disabled.
+
+The project uses TypeScript 6, Vite 8 and Tailwind CSS 4. After Astro builds the page, `scripts/package.mjs` uses Vite to bundle React and the controls into the HTML so they work when you open a local copy from disk.
 
 Use Node.js 24 LTS (see `.nvmrc`) and run these commands from the repository root.
 
@@ -113,7 +115,7 @@ npx playwright install chromium
 npm test
 ```
 
-The suite checks types and file checksums, builds the site, then opens the production preview under `/eBooks/` in desktop and phone layouts. It checks filters, the details dialog, saved preferences, a PDF download and the complete set of download links with JavaScript disabled.
+The suite checks types and file checksums, builds the site, then opens the production preview under `/eBooks/` in desktop and phone layouts. It checks filters, the details dialog, saved preferences, a PDF download and the complete set of download links with JavaScript disabled. It also opens the built HTML directly from disk and tests search and bookmarks.
 
 - Use `npm run test:ui` after building to step through the browser tests. Set `CHROMIUM_PATH` to use an existing Chromium executable.
 - In Chrome DevTools, open **Network**, download a PDF and check that the request stays under `/eBooks/books/`. Under **Application → Local Storage**, check `ebooks.saved`, `ebooks.view` and `ebooks.theme` after a reload.
