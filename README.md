@@ -91,9 +91,9 @@ Six other related titles remain outside the downloadable collection. See [SOURCE
 
 ## Local development
 
-The site uses Astro, TypeScript, Vite and Tailwind CSS. Astro renders the catalog to HTML. JavaScript adds search, filters, bookmarks, reader preferences and book details. The download links also work without JavaScript.
+The site uses Astro 7, TypeScript 6, Vite 8 and Tailwind CSS 4. Astro renders the catalog to HTML. JavaScript adds search, filters, bookmarks, reader preferences and book details. The download links also work without JavaScript.
 
-Use Node.js 24 LTS and run these commands from the repository root.
+Use Node.js 24 LTS (see `.nvmrc`) and run these commands from the repository root.
 
 ```sh
 npm ci
@@ -103,6 +103,21 @@ npm run preview
 ```
 
 Open the preview URL under `/eBooks/`. For local editing, run `npm run dev`. The build produces a standalone `dist/index.html` and copies the library into `dist/`. The generated `index.html` at the repository root lets you open a checkout directly. Change the source files under `src/` and rebuild to update it.
+
+## Testing and debugging
+
+Install the Chromium browser once after `npm ci`, then run the full test suite.
+
+```sh
+npx playwright install chromium
+npm test
+```
+
+The suite checks types and file checksums, builds the site, then opens the production preview under `/eBooks/` in desktop and phone layouts. It checks filters, the details dialog, saved preferences, a PDF download and the complete set of download links with JavaScript disabled.
+
+- Use `npm run test:ui` after building to step through the browser tests. Set `CHROMIUM_PATH` to use an existing Chromium executable.
+- In Chrome DevTools, open **Network**, download a PDF and check that the request stays under `/eBooks/books/`. Under **Application → Local Storage**, check `ebooks.saved`, `ebooks.view` and `ebooks.theme` after a reload.
+- When using Cursor or Claude Code, point the editor at `src/` and the relevant test. Review the diff before rebuilding. The generated HTML, book files and covers do not need edits for a change to a filter.
 
 ## Adding a book
 
