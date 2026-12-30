@@ -35,7 +35,9 @@ const words = [b.title,b.author,b.description,b.isbn,b.topic,topic,b.keywords,..
       <div class="topic">{b.topic} · {b.level}</div>
       <h2 id="booktitle">{b.title}</h2>
       {b.author && <p id="author">{b.author}</p>}
+      {b.printing && <p class="printing">{b.printing}</p>}
       <p id="summary">{b.description}</p>
+      {b.guide && <p class="guide-note">{b.guide}</p>}
       <div class="actions">
         {b.publisher && <a href={b.publisher} rel="noopener noreferrer" target="_blank">Publisher details <Icon name="external"/></a>}
         {files.map(file=><a data-kind={file.kind} data-label={file.label} download={file.name} href={'./books/'+file.name}>
@@ -44,6 +46,7 @@ const words = [b.title,b.author,b.description,b.isbn,b.topic,topic,b.keywords,..
         {files.filter(f=>f.kind==='PDF').map(f=><a target="_blank" rel="noopener" href={'./books/'+f.name}>Open {f.label} <Icon name="external"/></a>)}
       </div>
       {b.edition && <p id="status">{b.edition}</p>}
+      <p class="credits"><a href="https://github.com/ManoharVit/eBooks/blob/main/SOURCES.md" target="_blank" rel="noopener">Sources and licenses</a>{first && ' · Files checked Dec 30, 2026'}</p>
     </div>
   </template>
   {files.length>1 && <noscript>{files.slice(1).map(f=><a class="direct" download={f.name} href={'./books/'+f.name}>{f.label} </a>)}</noscript>}

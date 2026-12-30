@@ -45,7 +45,8 @@
     "author": "Al Sweigart",
     "edition": "583-page print copy of the free web edition. Includes all 24 chapters, both appendices and the index.",
     "id": 33,
-    "title": "Automate the Boring Stuff with Python, 3rd Edition"
+    "title": "Automate the Boring Stuff with Python, 3rd Edition",
+    "guide": "Chapter 5 shows how to follow a program when the result surprises you. Try it with an order worth exactly $50."
   },
   {
     "priority": 4,
@@ -93,7 +94,9 @@
     "files": [
       "web-design-primer.pdf"
     ],
-    "step": 1
+    "step": 1,
+    "author": "Richard Adams and Ahmed Sagarwala",
+    "guide": "Read Chapters 3 and 5 for HTML and CSS. The layout examples still help, but you can skip the older editor setup."
   },
   {
     "topic": "Programming",
@@ -107,7 +110,10 @@
     ],
     "id": 20,
     "title": "Eloquent JavaScript",
-    "step": 2
+    "step": 2,
+    "author": "Marijn Haverbeke",
+    "printing": "4th edition · 2024",
+    "guide": "If functions and arrays are new, read Chapters 3 and 4 first. Chapter 15 shows how to respond to a click."
   },
   {
     "id": 37,
@@ -123,7 +129,8 @@
     "files": [
       "typescript-handbook.pdf"
     ],
-    "step": 3
+    "step": 3,
+    "author": "Microsoft and contributors"
   },
   {
     "id": 38,
@@ -139,7 +146,8 @@
     "files": [
       "frontend-field-notes.pdf"
     ],
-    "step": 4
+    "step": 4,
+    "guide": "Start with the plain JavaScript version. Keep its behavior the same when you try a framework."
   },
   {
     "id": 39,
@@ -155,7 +163,8 @@
     "files": [
       "react-lessons.pdf"
     ],
-    "step": 5
+    "step": 5,
+    "author": "React documentation contributors"
   },
   {
     "id": 40,
@@ -171,7 +180,8 @@
     "files": [
       "vue-essentials.pdf"
     ],
-    "step": 6
+    "step": 6,
+    "author": "Evan You and Vue documentation contributors"
   },
   {
     "topic": "Programming",
@@ -185,7 +195,10 @@
       "think-python-2.jpg"
     ],
     "id": 0,
-    "title": "Think Python"
+    "title": "Think Python",
+    "author": "Allen B. Downey",
+    "printing": "PDF, 2nd edition · Notebooks, 3rd edition",
+    "guide": "For the shipping test, use the chapters on functions and conditionals. Write the rule before you worry about pytest."
   },
   {
     "topic": "Programming",
@@ -198,7 +211,10 @@
       "pro-git.png"
     ],
     "id": 1,
-    "title": "Pro Git"
+    "title": "Pro Git",
+    "author": "Scott Chacon and Ben Straub",
+    "printing": "2nd edition · Build 2.1.450",
+    "guide": "Once the failing test passes, compare the working version with your last commit. Can you explain every change?"
   },
   {
     "topic": "Data science",
@@ -212,7 +228,10 @@
       "think-stats-2.jpg"
     ],
     "id": 2,
-    "title": "Think Stats"
+    "title": "Think Stats",
+    "author": "Allen B. Downey",
+    "printing": "PDF, 2nd edition · Notebooks, 3rd edition",
+    "guide": "Start with exploratory analysis. Compare the spread of two samples before drawing a conclusion from their averages."
   },
   {
     "topic": "Data science",
@@ -227,7 +246,9 @@
     ],
     "edition": "PDF print copy of the notebooks. Download the ZIP to run the examples in Jupyter.",
     "id": 3,
-    "title": "Python Data Science Handbook"
+    "title": "Python Data Science Handbook",
+    "author": "Jake VanderPlas",
+    "guide": "Use notebook 05.03 to see what changes when you evaluate a model on examples it hasn’t seen."
   },
   {
     "topic": "Systems",
@@ -240,7 +261,9 @@
       "linux-command-line.jpg"
     ],
     "id": 21,
-    "title": "The Linux Command Line"
+    "title": "The Linux Command Line",
+    "author": "William Shotts",
+    "printing": "7th Internet edition · 2026"
   },
   {
     "topic": "Programming",
@@ -253,7 +276,9 @@
       "think-java.png"
     ],
     "id": 22,
-    "title": "Think Java"
+    "title": "Think Java",
+    "author": "Allen B. Downey and Chris Mayfield",
+    "printing": "2nd edition"
   },
   {
     "topic": "Programming",
@@ -266,7 +291,9 @@
       "think-cpp.png"
     ],
     "id": 23,
-    "title": "Think C++"
+    "title": "Think C++",
+    "author": "Allen B. Downey",
+    "printing": "Version 1.1.2"
   },
   {
     "topic": "Mathematics",
@@ -279,7 +306,9 @@
       "discrete-math.png"
     ],
     "id": 24,
-    "title": "Discrete Mathematics: An Open Introduction"
+    "title": "Discrete Mathematics: An Open Introduction",
+    "author": "Oscar Levin",
+    "printing": "3rd edition"
   },
   {
     "topic": "Programming",
@@ -292,7 +321,9 @@
       "python-for-everybody.png"
     ],
     "id": 30,
-    "title": "Python for Everybody"
+    "title": "Python for Everybody",
+    "author": "Charles R. Severance",
+    "printing": "January 2024 update"
   },
   {
     "topic": "Algorithms",
@@ -305,7 +336,9 @@
       "open-data-structures.png"
     ],
     "id": 25,
-    "title": "Open Data Structures"
+    "title": "Open Data Structures",
+    "author": "Pat Morin",
+    "printing": "Pseudocode edition · 0.1Gβ"
   },
   {
     "topic": "Systems",
@@ -318,7 +351,9 @@
       "think-os.png"
     ],
     "id": 26,
-    "title": "Think OS"
+    "title": "Think OS",
+    "author": "Allen B. Downey",
+    "printing": "Version 0.7.4"
   },
   {
     "topic": "Language",
@@ -333,7 +368,8 @@
     ],
     "edition": "PDF print copy of the Python 3 web edition. For the HTML version, extract the ZIP and open book/index.html.",
     "id": 10,
-    "title": "Natural Language Processing with Python"
+    "title": "Natural Language Processing with Python",
+    "author": "Steven Bird, Ewan Klein and Edward Loper"
   },
   {
     "topic": "Data science",
@@ -346,7 +382,9 @@
       "think-bayes.jpg"
     ],
     "id": 27,
-    "title": "Think Bayes"
+    "title": "Think Bayes",
+    "author": "Allen B. Downey",
+    "printing": "Version 1.0.9"
   },
   {
     "topic": "Signal processing",
@@ -359,7 +397,9 @@
       "think-dsp.jpg"
     ],
     "id": 28,
-    "title": "Think DSP"
+    "title": "Think DSP",
+    "author": "Allen B. Downey",
+    "printing": "Version 1.1.6"
   },
   {
     "topic": "Data science",
@@ -372,7 +412,9 @@
       "think-complexity.jpg"
     ],
     "id": 29,
-    "title": "Think Complexity"
+    "title": "Think Complexity",
+    "author": "Allen B. Downey",
+    "printing": "2nd edition"
   },
   {
     "topic": "Deep learning",
@@ -385,7 +427,9 @@
       "neural-networks-and-deep-learning.png"
     ],
     "id": 6,
-    "title": "Neural Networks and Deep Learning"
+    "title": "Neural Networks and Deep Learning",
+    "author": "Michael Nielsen",
+    "printing": "2015 · PDF captured in 2016"
   },
   {
     "topic": "Deep learning",
@@ -398,7 +442,9 @@
       "little-book-of-deep-learning.png"
     ],
     "id": 7,
-    "title": "The Little Book of Deep Learning"
+    "title": "The Little Book of Deep Learning",
+    "author": "François Fleuret",
+    "printing": "Version 1.3 · May 2026"
   },
   {
     "topic": "Deep learning",
@@ -411,7 +457,9 @@
       "understanding-deep-learning.jpg"
     ],
     "id": 8,
-    "title": "Understanding Deep Learning"
+    "title": "Understanding Deep Learning",
+    "author": "Simon J. D. Prince",
+    "printing": "PDF dated February 8, 2026"
   },
   {
     "topic": "Machine learning",
@@ -426,7 +474,9 @@
     ],
     "edition": "PDF print copy of the third edition. For the HTML version, extract the ZIP and open index.html.",
     "id": 13,
-    "title": "Interpretable Machine Learning"
+    "title": "Interpretable Machine Learning",
+    "author": "Christoph Molnar",
+    "guide": "Once you have a test score, pick a single prediction. Which inputs help explain it?"
   },
   {
     "topic": "AI systems",
@@ -443,7 +493,8 @@
       "ml-systems-vol-2.png"
     ],
     "id": 14,
-    "title": "Machine Learning Systems"
+    "title": "Machine Learning Systems",
+    "author": "Vijay Janapa Reddi"
   },
   {
     "topic": "Decision making",
@@ -456,7 +507,9 @@
       "reinforcement-learning.png"
     ],
     "id": 15,
-    "title": "Reinforcement Learning: An Introduction"
+    "title": "Reinforcement Learning: An Introduction",
+    "author": "Richard S. Sutton and Andrew G. Barto",
+    "printing": "2nd edition · 2018"
   },
   {
     "topic": "AI systems",
@@ -471,7 +524,8 @@
     ],
     "edition": "Third edition. For the HTML version, extract the ZIP and open ArtInt3e.html.",
     "id": 16,
-    "title": "Artificial Intelligence: Foundations of Computational Agents"
+    "title": "Artificial Intelligence: Foundations of Computational Agents",
+    "author": "David L. Poole and Alan K. Mackworth"
   },
   {
     "topic": "Decision making",
@@ -484,7 +538,9 @@
       "algorithms-for-decision-making.jpg"
     ],
     "id": 17,
-    "title": "Algorithms for Decision Making"
+    "title": "Algorithms for Decision Making",
+    "author": "Mykel J. Kochenderfer, Tim A. Wheeler and Kyle H. Wray",
+    "printing": "2022"
   },
   {
     "topic": "Machine learning",
@@ -497,6 +553,8 @@
       "probabilistic-machine-learning.jpg"
     ],
     "id": 18,
-    "title": "Probabilistic Machine Learning: An Introduction"
+    "title": "Probabilistic Machine Learning: An Introduction",
+    "author": "Kevin P. Murphy",
+    "printing": "2022"
   }
 ]

@@ -64,6 +64,14 @@ export function bindDetails({entries,modal}:Shelf, format:string) {
       modal.scrollTop=0
     },{signal})
   }
+  modal.addEventListener('keydown', event=>{
+    if(event.key!=='Tab' || event.altKey || event.ctrlKey || event.metaKey)return
+    const items = Array.from(modal.querySelectorAll<HTMLElement>('button:not([disabled]),a[href]'))
+    const current = items.indexOf(document.activeElement as HTMLElement)
+    if(current<0 || !items.length)return
+    event.preventDefault()
+    items[(current+(event.shiftKey?-1:1)+items.length)%items.length].focus()
+  },{signal})
   one(modal,'.close').addEventListener('click',()=>modal.close(),{signal})
   modal.addEventListener('click',event=>{if(event.target===modal)modal.close()},{signal})
   return () => controller.abort()

@@ -84,8 +84,14 @@ export default function Controls({topics,count,paid,paths}:Props) {
   useEffect(()=>{if(catalog)showEntries(catalog,visible,filters.format)},[catalog,visible,filters.format])
 
   function setPath(path:string) {
-    const href=location.pathname+location.search+(path?'#'+path:'')
-    if (location.protocol!=='file:') history.replaceState(null,'',href)
+    const next = new URL(location.href)
+    next.hash = path
+    history.replaceState(null,'',next.href)
+  }
+  function removePath() {
+    setPath('')
+    setFilters({...filters,path:''})
+    input.current?.focus({preventScroll:true})
   }
   function go(path='',savedOnly=false) {
     setPath(path)
@@ -107,11 +113,29 @@ export default function Controls({topics,count,paid,paths}:Props) {
     setSaved(next)
     if (filters.savedOnly) savedButton.current?.focus()
   }
+  function openBook(key:number) {
+    document.querySelector<HTMLAnchorElement>('#b'+key+' .tile')?.click()
+  }
+  function clearFilters() {
+    setFilters({...filters,topic:'',level:'',format:''})
+    input.current?.focus()
+  }
+  function clearSearch() {
+    setFilters({...filters,query:''})
+    input.current?.focus()
+  }
+  const hasFilters = filters.topic || filters.level || filters.format
+  const hasSearch = !!filters.query.trim()
   const blank = filters.savedOnly && saved.size===0
   const total = catalog ? visible.size : count
   const allResults = !filters.path && !!filters.query.trim()
   const activeShelf = filters.savedOnly || filters.path==='essential' || allResults
     ? null : filters.path==='buy' ? 'buy' : ''
+  const currentPath = paths.find(p=>p.id===filters.path)?.label ||
+    (filters.path==='essential' ? 'Testing essentials' : '')
+  const showGuide = !filters.savedOnly && !hasSearch && !hasFilters
+  const publisherCount = catalog?.entries.filter(e=>visible.has(e.id) && e.data.group==='buy').length || 0
+  const mixed = publisherCount>0 && publisherCount<total
   const selectors = [
     ['topic','Topic','All topics',topics],
     ['level','Reading level','All levels',levels],
@@ -136,7 +160,8 @@ export default function Controls({topics,count,paid,paths}:Props) {
           onClick={e=>{
             if(e.ctrlKey||e.altKey||e.shiftKey||e.metaKey)return
             e.preventDefault()
-            go(filters.path===p.id?'':p.id)
+            if(filters.path===p.id) removePath()
+            else go(p.id)
             if(matchMedia('(max-width:700px)').matches)
               document.querySelector('.pathbar')?.scrollIntoView()
           }}><strong>{p.label}</strong>{p.intro}</a>
@@ -171,21 +196,74 @@ export default function Controls({topics,count,paid,paths}:Props) {
           <Icon name="down"/>
         </label>
       )}
-      <span className="results" aria-live="polite">{total+(total===1?' result':' results')}</span>
+      <div className="result-block">
+        {currentPath && <button className="remove-path" onClick={removePath}
+          aria-label={'Remove '+currentPath+' path'} title="Remove this reading path">
+          {currentPath}<Icon name="close"/>
+        </button>}
+        <span className={mixed?"results mixed":"results"} aria-live="polite">{mixed ? (total-publisherCount)+' free · '+publisherCount+' recommended' : total+(total===1?' result':' results')}</span>
+      </div>
       <div className="switch" role="group" aria-label="View">
         {(['grid','list'] as const).map(mode=>
           <button key={mode} id={mode} aria-label={mode==='grid'?'Grid view':'List view'}
             aria-pressed={mode===view} onClick={()=>setView(mode)}><Icon name={mode}/></button>)}
       </div>
     </section>
+    {showGuide && filters.path==='testing' &&
+      <aside className="lesson" aria-label="Your first test">
+        <div><h2>Does a $50 order ship free?</h2>
+          <p>Shipping is free from $50. A rule that uses <code>&gt;</code> instead of <code>&gt;=</code> gets $49 and $51 right. Only the $50 test catches the bug.</p>
+          <p>Try this in a Python file. Run it, change the comparison and run it again.</p>
+          <details><summary>See the three tests</summary>
+            <pre><code>{`def ships_free(total):
+    return total > 50
+
+assert not ships_free(49)
+assert ships_free(50)
+assert ships_free(51)`}</code></pre>
+          </details>
+        </div>
+        <div><h3>Where to start</h3>
+          <p>New to functions? Start with <em>Think Python</em>. When you’re ready to run the tests with pytest, use the <a href="https://docs.pytest.org/en/stable/getting-started.html" target="_blank" rel="noopener">free tutorial on pytest.org</a>.</p>
+          <p>To go further, borrow or buy <button onClick={()=>openBook(31)}>Python Testing with pytest</button> or <button onClick={()=>openBook(32)}>A Practitioner’s Guide to Software Test Design</button>.</p>
+        </div>
+      </aside>}
+    {showGuide && filters.path==='ml' &&
+      <aside className="lesson" aria-label="Model evaluation exercise">
+        <div><h2>Can the model beat a simple baseline?</h2>
+          <p>Set aside a test set. Explore the training data, fit a model and compare it with a simple baseline on the test set. Then explain one prediction it got wrong.</p>
+        </div>
+        <div><h3>Intermediate · Python and basic statistics</h3>
+          <p>New to Python? Start with <button onClick={()=>openBook(0)}>Think Python</button>. If you need a refresher on distributions, try <button onClick={()=>openBook(2)}>Think Stats</button>.</p>
+          <p><a href="https://scikit-learn.org/stable/modules/cross_validation.html" target="_blank" rel="noopener">How to split and evaluate your data</a></p>
+        </div>
+      </aside>}
+    {showGuide && filters.path==='frontend' &&
+      <aside className="lesson" aria-label="Bookmark exercise">
+        <div><h2>Will the bookmark survive a reload?</h2>
+          <p>Start with a plain button. Make it say “Saved” when you click it, then reload the page. Keep that choice in local storage and try again.</p>
+        </div>
+        <div><h3>Start with HTML, CSS and JavaScript</h3>
+          <p>Read Chapters 3 and 5 of the 2018 <em>Web Design Primer</em>. Use <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website" target="_blank" rel="noopener">MDN’s first website guide</a> for current setup instructions. Pick either React or Vue for the same exercise.</p>
+        </div>
+      </aside>}
     {catalog?.entries.map(({holder,id,data})=>createPortal(
       <button className={saved.has(id)?'mark saved':'mark'} aria-pressed={saved.has(id)}
         aria-label={(saved.has(id)?'Unsave ':'Save ')+data.title}
         onClick={()=>toggle(id)}><Icon name="bookmark"/></button>,holder,id))}
     {catalog && createPortal(<div className="empty" hidden={total>0}>
-      <h2>{blank?'No saved books yet':'No matching books'}</h2>
-      <p>{blank?'Select the bookmark beside a title to save it on this device.':'Try a different search or clear your filters.'}</p>
-      <button onClick={()=>go()}>Show free books</button>
+      <h2>{blank?'No saved books yet':hasSearch?'No matches for “'+filters.query.trim()+'”':'No matching books'}</h2>
+      <p>{currentPath && filters.topic && !hasSearch && !filters.level && !filters.format
+        ? <>The {currentPath} path has no books in {filters.topic}. Remove the path to keep {filters.topic}, or clear the filter to see the full path.</>
+        : currentPath && (hasSearch || hasFilters)
+        ? <>Nothing in the {currentPath} path matches your selection. Remove the path to search across the shelf.</>
+        : blank?'Select the bookmark beside a title to save it on this device.':
+        hasFilters && hasSearch?'Clear filters to keep your search. Clear search to keep your filters.':
+        hasFilters?'Try a different topic, level or format.':'Try a shorter title or an author’s last name.'}</p>
+      {currentPath && <button onClick={removePath}>Remove {currentPath} path</button>}
+      {!blank && hasFilters && <button onClick={clearFilters}>Clear filters</button>}
+      {!blank && hasSearch && <button onClick={clearSearch}>Clear search</button>}
+      {(blank || (filters.path && !currentPath) || filters.savedOnly) && <button onClick={()=>go()}>Browse all free books</button>}
     </div>,catalog.empty)}
   </>
 }
