@@ -1,23 +1,23 @@
 ---
 import '../styles/shelf.css'
-import { books, groups } from '../catalog'
+import { books, groups, paths, recommendations, topicFor } from '../catalog'
 import BookCard from '../components/BookCard.astro'
 import Icon from '../components/Icon.astro'
 import Controls from '../components/Controls'
 import Sketch from '../components/Sketch.astro'
-const topics = [...new Set(books.map(book=>book.topic))].sort()
+const free = books.length - recommendations.length
 const options = {
-  topics, count: books.length,
-  paths: groups.slice(0,2).map(group => ({ id:group.id, label:group.short, count:group.entries.length }))
+  topics: [...new Set(books.map(topicFor))].sort(),
+  count: free, paid: recommendations.length,
+  paths: paths.map(({id,label,intro}) => ({id,label,intro}))
 }
-const free = books.filter(book=>book.files.length).length
 ---
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Download free programming, data science and AI books and follow the frontend reading path.">
+<meta name="description" content="Download free programming, data science and AI books and explore testing, frontend and machine learning.">
 <title>The Bookshelf · eBooks</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23254b9b'/%3E%3Cpath stroke='white' stroke-width='4' d='M7 7v18M14 7v18M20 7l5 18'/%3E%3C/svg%3E">
 <noscript><style is:inline>.tools,.mark,#saved,#theme,.divider{display:none!important}</style></noscript>
@@ -37,13 +37,15 @@ const free = books.filter(book=>book.files.length).length
 </div>
 <section id="shelf" aria-label="Books" class="list">
   {groups.map(group=><>
-    <h2 id={group.id}>{group.name}</h2>
+    <h2 id={group.id}>{group.name}{group.id==='buy' &&
+      <span class="buy-note">These books link to publishers. Open a title for its ISBN if you’d like to borrow it.</span>}
+    </h2>
     {group.entries.map(book=><BookCard {book} section={group.id}/>)}
   </>)}
 </section>
 <div id="empty-state"></div>
 </main>
-<footer class="wrap"><span>eBooks · {books.length} titles</span><a href="https://github.com/ManoharVit/eBooks/blob/main/SOURCES.md">Credits &amp; licenses</a></footer>
+<footer class="wrap"><span>eBooks</span><a href="https://github.com/ManoharVit/eBooks/blob/main/SOURCES.md">Credits &amp; licenses</a></footer>
 <dialog aria-labelledby="booktitle"><button class="action close" aria-label="Close details"><Icon name="close"/></button><div class="details"></div></dialog>
 <script>
   import { createElement } from 'react'

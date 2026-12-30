@@ -1,19 +1,20 @@
 ---
-import { downloads, type Book } from '../catalog'
+import { downloads, ranks, topicFor, type Book } from '../catalog'
 import Icon from './Icon.astro'
 interface Props { book: Book, section: string }
 const {book: b, section} = Astro.props
 const files = downloads(b)
 const types = files.length ? [...new Set(files.map(f=>f.kind))] : ['Reference']
 const first = files[0]
-const rank = b.step ? 'Step '+b.step : b.priority ? 'Priority '+b.priority : ''
-const words = [b.title,b.author,b.description,b.isbn,b.topic,b.keywords,...types].join(' ')
+const rank = ranks.get(b.id)
+const topic = topicFor(b)
+const words = [b.title,b.author,b.description,b.isbn,b.topic,topic,b.keywords,...types].join(' ')
 ---
-<article id={'b'+b.id} class:list={{priority:b.priority, step:b.step}}
+<article id={'b'+b.id} data-essential={b.priority ? 'true' : undefined}
   data-group={section} data-key={b.id} data-title={b.title} data-search={words}
-  data-level={b.level} data-topic={b.topic} data-types={types.join(' ')}>
+  data-level={b.level} data-topic={topic} data-types={types.join(' ')}>
   <a class="tile" href={first?'./books/'+first.name:b.publisher} aria-label={'View '+b.title}>
-    <span class="cover"><img src={'./covers/'+b.covers[0]} alt="" loading={b.priority?'eager':'lazy'} decoding="async"/></span>
+    <span class="cover"><img src={'./covers/'+b.covers[0]} alt="" loading={section==='testing'?'eager':'lazy'} decoding="async"/></span>
     <span class="listTitle">
       {rank && <span class="rank">{rank}</span>}{b.title}
       <span class="blurb">{b.description}</span>
@@ -21,8 +22,9 @@ const words = [b.title,b.author,b.description,b.isbn,b.topic,b.keywords,...types
   </a>
   <div class="meta">
     {first ? <a class="type direct" download={first.name} href={'./books/'+first.name}
-      aria-label={'Download '+b.title+' '+first.label}>↓ {first.label}</a> : <span class="type">Reference</span>}
-    <span class="dot"></span><span class="difficulty">{b.level}</span>
+      aria-label={'Download '+b.title+' '+first.label}>↓ {first.label}</a> : <a class="publisher" href={b.publisher}
+      target="_blank" rel="noopener noreferrer" aria-label={'Publisher for '+b.title}>Visit publisher</a>}
+    <span class="difficulty">{b.level}</span>
   </div>
   <span class="bookmark-holder"></span>
   <template>
